@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="nl" data-l="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WattsPlan – verbruik, accu, zonnepanelen en kabels berekenen</title>
+<meta name="description" content="Gratis rekentools voor 12, 24 en 48 V DC en 230 V: verbruik en accucapaciteit, zonnepanelen, LiFePO4-accu-opzet, kabeldikte en zekering. Voor camper, boot, tuinhuis, strandhuis, stacaravan en off-grid.">
+<meta property="og:title" content="WattsPlan: verbruik, accu, zonnepanelen en kabels berekenen | wattsplan.nl">
+<meta property="og:description" content="Reken je stroomsysteem in één keer goed door: verbruik, accu, zonnepanelen, LiFePO4-opzet, kabels en zekeringen. Voor camper, boot, tuinhuis en off-grid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wattsplan.nl/">
+<link rel="canonical" href="https://wattsplan.nl/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='%23c8371e'/%3E%3Ccircle cx='15' cy='15' r='8' fill='%23c98a4b'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/inter-800.woff) format("woff")}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#f1ede7);--mute:light-dark(#57524c,#b3aca3);--line:light-dark(#d3cec6,#3a3530);--red:light-dark(#c8371e,#e8553b);--blk:light-dark(#111,#f1ede7);--cu:#c98a4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+:root[data-l=nl] .en,:root[data-l=en] .nl{display:none}
+h1,h2,h3{line-height:1.05;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;line-height:1.25}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+nav .lk{display:flex;gap:16px;flex-wrap:wrap}
+nav .lk a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav .lk a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;padding:8px 12px;min-height:40px;cursor:pointer;font-weight:700;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#accu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="var(--red)"/><circle cx="15" cy="15" r="8" fill="var(--cu)"/><g fill="#e3ad75"><circle cx="15" cy="11" r="2"/><circle cx="11.5" cy="16.5" r="2"/><circle cx="18.5" cy="16.5" r="2"/></g></svg>WattsPlan</a>
+  <div class="lk">
+   <a href="#accu">Tools</a>
+   <a href="#uitleg"><span class="nl">Zo rekenen we</span><span class="en">How it works</span></a>
+   <a href="#pro">Pro</a>
+   <a href="#faq">FAQ</a>
+  </div>
+  <div class="lang" role="group" aria-label="Taal / language"><button id="l-nl" aria-pressed="true">NL</button><button id="l-en" aria-pressed="false">EN</button></div>
+ </div>
+</nav>
+
+<style>
+#calc{padding-top:clamp(24px,3vw,44px)}
+.intro{max-width:760px;margin-bottom:22px}
+.intro p{font-size:18px;margin:0}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.f{margin-bottom:16px}
+.f>label,.f>.lb{display:block;font-weight:700;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1 1 auto;background:none;border:0;border-right:1px solid var(--line);padding:10px 12px;min-height:44px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.in input{flex:1;border:0;background:none;padding:10px 12px;min-height:44px;width:100%}
+.in span{padding:0 12px;color:var(--mute);font-weight:600}
+select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;min-height:44px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.tabs a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;min-height:44px;font-size:14px;color:var(--mute)}
+.tabs a b{font-size:17px;color:var(--ink)}
+.tabs a[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tabs a[aria-selected=true] b{color:var(--bg)}
+@media(max-width:600px){.tabs{grid-template-columns:minmax(0,1fr)}.tabs a{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}}
+.panel[hidden]{display:none!important}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:13px;padding-top:6px}}
+</style>
+<section class="band" id="calc">
+ <div class="wrap">
+  <div class="intro">
+   <h1><span class="nl">Reken je stroomsysteem in één keer goed door</span><span class="en">Get your power system right, in one go</span></h1>
+   <p class="mute"><span class="nl">Voor camper, boot, tuinhuis, strandhuisje, stacaravan en elke andere off-grid plek, op 12, 24 en 48 V DC en 230 V AC. Van verbruik naar accu en zonnepanelen, van accu naar cellen in jouw ruimte, en de kabels en zekeringen ertussen.</span><span class="en">For vans, boats, garden houses, beach huts, static caravans and any other off-grid place, at 12, 24 and 48 V DC and 230 V AC. From daily use to battery and solar, from battery to cells that fit your space, and the cables and fuses in between.</span></p>
+  </div>
+  <div class="tabs" role="tablist">
+   <a href="#accu" id="t-accu" role="tab"><b><span class="nl">Voltwijs</span><span class="en">Voltwise</span></b><span class="nl">Verbruik, accu, omvormer</span><span class="en">Use, battery, inverter</span></a>
+   <a href="#zon" id="t-zon" role="tab"><b><span class="nl">Zonnepanelen</span><span class="en">Solar panels</span></b><span class="nl">Aantal, MPPT, indeling</span><span class="en">Number, MPPT, wiring</span></a>
+   <a href="#opzet" id="t-opzet" role="tab"><b><span class="nl">Accu-opzet</span><span class="en">Battery layout</span></b><span class="nl">LiFePO4 in jouw ruimte</span><span class="en">LiFePO4 in your space</span></a>
+   <a href="#kabel" id="t-kabel" role="tab"><b><span class="nl">Kabelkompas</span><span class="en">Cable Compass</span></b><span class="nl">Kabeldikte en zekering</span><span class="en">Cable size and fuse</span></a>
+   <a href="#schema" id="t-schema" role="tab"><b><span class="nl">Kabelschema</span><span class="en">Cable schedule</span></b><span class="nl">Het hele systeem</span><span class="en">The whole system</span></a>
+  </div>
+  <div class="tool panel" id="p-kabel">
+   <form class="card" id="form" autocomplete="off">
+    <div class="lb" style="font-weight:700;margin-bottom:8px"><span class="nl">Snel starten</span><span class="en">Quick start</span></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="f"><span class="lb"><span class="nl">Systeemspanning</span><span class="en">System voltage</span></span>
+     <div class="seg" id="volt"><button type="button" data-v="12" aria-pressed="true">12 V</button><button type="button" data-v="24" aria-pressed="false">24 V</button><button type="button" data-v="48" aria-pressed="false">48 V</button><button type="button" data-v="ac" aria-pressed="false">230 V AC</button></div></div>
+
+    <div class="f"><span class="lb"><span class="nl">Wat sluit je aan?</span><span class="en">What are you connecting?</span></span>
+     <div class="seg" id="mode">
+      <button type="button" data-v="inv" aria-pressed="true"><span class="nl">Omvormer (W)</span><span class="en">Inverter (W)</span></button>
+      <button type="button" data-v="w" aria-pressed="false"><span class="nl">Apparaat (W)</span><span class="en">Device (W)</span></button>
+      <button type="button" data-v="a" aria-pressed="false"><span class="nl">Stroom (A)</span><span class="en">Current (A)</span></button>
+     </div></div>
+
+    <div class="row2">
+     <div class="f"><label for="val"><span class="nl">Vermogen of stroom</span><span class="en">Power or current</span></label>
+      <div class="in"><input id="val" type="number" inputmode="decimal" min="0" step="any" value="2000"><span id="unit">W</span></div></div>
+     <div class="f"><label for="len"><span class="nl">Kabellengte (enkel)</span><span class="en">Cable length (one way)</span></label>
+      <div class="in"><input id="len" type="number" inputmode="decimal" min="0" step="any" value="1.5"><span>m</span></div></div>
+    </div>
+    <div class="f" id="cos-f"><label for="cos">cos φ <span class="mute" style="font-weight:400"><span class="nl">(arbeidsfactor; 1 voor verwarming, ±0,8 voor motoren)</span><span class="en">(power factor; 1 for heating, ±0.8 for motors)</span></span></label>
+      <div class="in"><input id="cos" type="number" inputmode="decimal" min="0.1" max="1" step="0.05"><span>–</span></div></div>
+    <p class="hint" style="margin-top:-8px;margin-bottom:16px"><span class="nl">Enkele lengte = van bron naar apparaat. De retourleiding (min of nul) rekenen we zelf mee.</span><span class="en">One way = source to device. We account for the return conductor (negative or neutral) ourselves.</span></p>
+
+    <div class="f"><span class="lb"><span class="nl">Maximale spanningsval</span><span class="en">Maximum voltage drop</span></span>
+     <div class="seg" id="drop"><button type="button" data-v="1" aria-pressed="false">1%</button><button type="button" data-v="2" aria-pressed="true">2%</button><button type="button" data-v="3" aria-pressed="false">3%</button><button type="button" data-v="5" aria-pressed="false">5%</button></div>
+     <p class="hint"><span class="nl">Ontwerpdoel, geen wettelijke grens: standaard 2% voor DC en 3% voor 230 V AC. Omvormers en laders liever 1–2%.</span><span class="en">A design target, not a legal limit: 2% for DC and 3% for 230 V AC by default. Inverters and chargers preferably 1–2%.</span></p></div>
+
+    <div class="row2">
+     <div class="f"><label for="ins"><span class="nl">Isolatie</span><span class="en">Insulation</span></label>
+      <select id="ins"><option value="pvc" data-nl="PVC, max. 70 °C" data-en="PVC, max. 70 °C">PVC, max. 70 °C</option><option value="xlpe" data-nl="XLPE/EPR, max. 90 °C" data-en="XLPE/EPR, max. 90 °C">XLPE/EPR, max. 90 °C</option></select></div>
+     <div class="f"><label for="meth"><span class="nl">Installatiemethode</span><span class="en">Installation method</span></label>
+      <select id="meth"><option value="C" data-nl="C · geklemd op een wand of vloer" data-en="C · clipped to a wall or floor">C · geklemd op een wand of vloer</option><option value="B1" data-nl="B1 · in buis of kabelgoot" data-en="B1 · in conduit or trunking">B1 · in buis of kabelgoot</option><option value="E" data-nl="E · vrij in de lucht" data-en="E · in free air">E · vrij in de lucht</option></select></div>
+    </div>
+    <div class="row3">
+     <div class="f"><label for="amb"><span class="nl">Omgevingstemp.</span><span class="en">Ambient temp.</span></label><select id="amb"></select></div>
+     <div class="f"><label for="grp"><span class="nl">Circuits gebundeld</span><span class="en">Circuits bunched</span></label><select id="grp"></select></div>
+     <div class="f"><label for="marg"><span class="nl">Marge zekering</span><span class="en">Fuse margin</span></label><select id="marg"><option value="1.25" data-nl="1,25 × (continu)" data-en="1.25 × (continuous)">1,25 × (continu)</option><option value="1" data-nl="geen" data-en="none">geen</option></select></div>
+    </div>
+    <p class="hint" style="margin-top:-8px"><span class="nl">Kies de hoogste temperatuur die de kabel op zijn route meemaakt, dus een hete zomerdag. Kou geeft juist extra marge, daar hoef je niet op te rekenen. Belastbaarheid volgens IEC 60364-5-52, gecorrigeerd voor temperatuur en bundeling; gebruik de datasheet van je kabel als die lager uitkomt.</span><span class="en">Choose the highest temperature the cable sees along its route, so a hot summer day. Cold only adds margin, so you don't design for it. Current capacity per IEC 60364-5-52, corrected for temperature and bunching; use your cable's datasheet if it gives a lower value.</span></p>
+   </form>
+
+<style>
+.res{display:grid;gap:16px}
+.big{display:flex;flex-wrap:wrap;gap:12px}
+.big>div{flex:1 1 180px;border-radius:12px;padding:16px 18px}
+.big .k{font-size:14px;font-weight:600}
+.big .v{font-size:clamp(34px,4.6vw,50px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.big .s{font-size:14px}
+.b1{background:var(--red);color:#fff}
+.b2{background:var(--ink);color:var(--bg)}
+.b1 .s,.b2 .s{opacity:.85}
+#diag{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--panel);padding:12px 14px}
+.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--mute)}
+.why{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:0}
+.warn{background:light-dark(#fbe3dd,#3a1d17);border-radius:10px;padding:12px 14px;margin:0}
+.warn:empty{display:none}
+.tip{font-size:15px;color:var(--mute);margin:0}
+.tip:empty{display:none}
+</style>
+   <div class="res" aria-live="polite">
+    <div class="card" style="display:grid;gap:16px">
+     <div class="big">
+      <div class="b1"><div class="k"><span class="nl">Kabeldoorsnede</span><span class="en">Cable size</span></div><div class="v" id="r-mm"></div><div class="s" id="r-awg"></div></div>
+      <div class="b2"><div class="k"><span class="nl">Zekering</span><span class="en">Fuse</span></div><div class="v" id="r-fuse"></div><div class="s" id="r-ftype"></div></div>
+     </div>
+     <svg id="diag" viewBox="0 0 640 190" role="img" aria-label="Schema accu, zekering, kabel en apparaat"></svg>
+     <p class="why" id="r-why"></p>
+     <div class="facts">
+      <div><b id="r-i"></b><span><span class="nl">Stroom</span><span class="en">Current</span></span></div>
+      <div><b id="r-vd"></b><span><span class="nl">Spanningsval</span><span class="en">Voltage drop</span></span></div>
+      <div><b id="r-loss"></b><span><span class="nl">Warmteverlies in kabel</span><span class="en">Heat loss in cable</span></span></div>
+      <div><b id="r-cap"></b><span><span class="nl">Belastbaarheid kabel</span><span class="en">Cable capacity</span></span></div>
+     </div>
+     <p class="warn" id="r-warn"></p>
+     <p class="tip" id="r-tip"></p>
+    </div>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .q{font-weight:800;min-width:4.2em;font-variant-numeric:tabular-nums}
+.list .n{flex:1}
+.list a{flex:none;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.list a:hover{border-color:var(--ink)}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.lh h3{margin:0}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+    <div class="card">
+     <div class="lh"><h3><span class="nl">Materiaallijst</span><span class="en">Shopping list</span></h3><button type="button" class="btn" id="copy"><span class="nl">Kopieer lijst</span><span class="en">Copy list</span></button></div>
+     <ul class="list" id="r-list"></ul>
+     <p class="small"><span class="nl">Winkellinks volgen binnenkort. Via die links kan WattsPlan een kleine vergoeding krijgen, zonder extra kosten voor jou.</span><span class="en">Shop links coming soon. WattsPlan may earn a small commission through them, at no extra cost to you.</span></p>
+    </div>
+   </div>
+  </div>
+
+  <style>
+  .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+  @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+  .rows{display:grid;gap:8px;margin-bottom:12px}
+  .ar{display:grid;grid-template-columns:minmax(6em,1fr) 4.4em 3.9em 3.1em 4.6em 30px;gap:5px;align-items:center}
+  .ar input,.ar select{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px;min-height:40px;width:100%}
+  .ar.h{font-size:13px;color:var(--mute);font-weight:600}
+  .ar .x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);min-height:40px}
+  .ar .x:hover{color:var(--red)}
+  @media(max-width:600px){.ar{grid-template-columns:minmax(0,1fr) 4.4em 4em 36px}.ar .q,.ar .t{display:none}}
+  .add{display:flex;gap:8px;flex-wrap:wrap}
+  .add select{flex:1 1 200px}
+  .ubars{display:grid;gap:6px}
+  .ub{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+  .ub i{display:block;height:14px;border-radius:4px;background:var(--red)}
+  .ub i.ac{background:var(--ink)}
+  .ub span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ub span:last-child{text-align:right}
+  .key{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+  .key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--red);vertical-align:-1px;margin-right:5px}
+  .key i.ac{background:var(--ink)}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media(max-width:520px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row3 .in span{padding:0 8px}}
+  .go{display:block;width:100%;margin-top:4px;background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 16px;min-height:48px;font-weight:800;cursor:pointer;text-align:center}
+  #pk-svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}
+  .alt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  .alt th,.alt td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .alt th{color:var(--mute);font-weight:600}
+  .alt tr.sel td{font-weight:700}
+  .alt button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+  .no{color:var(--mute)}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:14px}
+  .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}
+  details.adv{background:none;border:1px solid var(--line);border-radius:10px;margin:0 0 14px}
+  details.adv summary{padding:12px 14px;font-weight:700}
+  details.adv .row2,details.adv .row3{padding:0 14px}
+  </style>
+
+  <div class="grid2 panel" id="p-accu" hidden>
+   <div class="card">
+    <div class="lh"><h3><span class="nl">Wat gebruik je per dag?</span><span class="en">What do you use per day?</span></h3></div>
+    <p class="hint" style="margin:0 0 12px"><span class="nl">Voorbeeldlijst met typische waarden. Pas aan naar je eigen apparaten; het wattage staat op het typeplaatje.</span><span class="en">Sample list with typical values. Adjust to your own devices; the wattage is on the rating plate.</span></p>
+    <div class="ar h"><span><span class="nl">Apparaat</span><span class="en">Device</span></span><span>Watt</span><span><span class="nl">Uur/dag</span><span class="en">Hrs/day</span></span><span class="q"><span class="nl">Aantal</span><span class="en">Qty</span></span><span class="t">DC/AC</span><span></span></div>
+    <div class="rows" id="a-rows"></div>
+    <div class="add"><select id="a-lib" aria-label="Apparaat toevoegen"></select><button type="button" class="btn" id="a-add"><span class="nl">Toevoegen</span><span class="en">Add</span></button></div>
+
+    <div class="row2" style="margin-top:18px">
+     <div class="f"><label for="a-days"><span class="nl">Dagen zonder laden</span><span class="en">Days without charging</span></label><div class="in"><input id="a-days" type="number" min="0.5" step="0.5" inputmode="decimal"><span>d</span></div></div>
+     <div class="f"><label for="a-dod"><span class="nl">Bruikbaar deel</span><span class="en">Usable share</span></label><div class="in"><input id="a-dod" type="number" min="50" max="100" step="5" inputmode="decimal"><span>%</span></div></div>
+    </div>
+    <p class="hint" style="margin-top:-6px"><span class="nl">LiFePO4: reken met 80–90% bruikbaar.</span><span class="en">LiFePO4: use 80–90% usable.</span></p>
+    <div class="f" style="margin:0"><span class="lb"><span class="nl">Systeemspanning</span><span class="en">System voltage</span></span>
+     <div class="seg" id="a-volt"><button type="button" data-v="12">12 V</button><button type="button" data-v="24">24 V</button><button type="button" data-v="48">48 V</button></div></div>
+   </div>
+
+   <div class="res">
+    <div class="card" style="display:grid;gap:16px">
+     <div class="big">
+      <div class="b1"><div class="k"><span class="nl">Accucapaciteit</span><span class="en">Battery capacity</span></div><div class="v" id="a-ah"></div><div class="s" id="a-wh"></div></div>
+      <div class="b2"><div class="k"><span class="nl">Verbruik per dag</span><span class="en">Daily use</span></div><div class="v" id="a-day"></div><div class="s" id="a-split"></div></div>
+     </div>
+     <div>
+      <div class="key"><span><i></i>DC</span><span><i class="ac"></i><span class="nl">230 V via omvormer</span><span class="en">AC via inverter</span></span></div>
+      <div class="ubars" id="a-bars" style="margin-top:10px"></div>
+     </div>
+     <div class="facts">
+      <div><b id="a-inv"></b><span><span class="nl">Omvormer minimaal</span><span class="en">Inverter at least</span></span></div>
+      <div><b id="a-peak"></b><span><span class="nl">Piekstroom uit accu</span><span class="en">Peak battery current</span></span></div>
+      <div><b id="a-pv"></b><span><span class="nl">Zonnepanelen (zie tabblad Zon)</span><span class="en">Solar (see Solar tab)</span></span></div>
+      <div><b id="a-kwh"></b><span><span class="nl">Opgeslagen energie</span><span class="en">Stored energy</span></span></div>
+     </div>
+     <p class="why" id="a-why"></p>
+     <button type="button" class="go" id="a-go"></button>
+    </div>
+   </div>
+  </div>
+
+  <div class="grid2 panel" id="p-opzet" hidden>
+   <div class="card">
+    <h3><span class="nl">Hoeveel ruimte heb je?</span><span class="en">How much space do you have?</span></h3>
+    <p class="hint" style="margin:0 0 12px"><span class="nl">Binnenmaten van de bak of ruimte, bijvoorbeeld onder een bank of bed.</span><span class="en">Inside dimensions of the box or space, for example under a seat or bed.</span></p>
+    <div class="row3">
+     <div class="f"><label for="k-x"><span class="nl">Lengte</span><span class="en">Length</span></label><div class="in"><input id="k-x" type="number" min="50" inputmode="numeric"><span>mm</span></div></div>
+     <div class="f"><label for="k-y"><span class="nl">Diepte</span><span class="en">Depth</span></label><div class="in"><input id="k-y" type="number" min="50" inputmode="numeric"><span>mm</span></div></div>
+     <div class="f"><label for="k-z"><span class="nl">Hoogte</span><span class="en">Height</span></label><div class="in"><input id="k-z" type="number" min="50" inputmode="numeric"><span>mm</span></div></div>
+    </div>
+    <div class="f"><span class="lb"><span class="nl">Systeemspanning</span><span class="en">System voltage</span></span>
+     <div class="seg" id="k-volt"><button type="button" data-v="12">12 V · 4S</button><button type="button" data-v="24">24 V · 8S</button><button type="button" data-v="48">48 V · 16S</button></div></div>
+    <div class="row2">
+     <div class="f"><label for="k-ah"><span class="nl">Gewenste capaciteit</span><span class="en">Target capacity</span></label><div class="in"><input id="k-ah" type="number" min="0" inputmode="numeric"><span>Ah</span></div></div>
+     <div class="f"><label for="k-i"><span class="nl">Max. continue stroom</span><span class="en">Max. continuous current</span></label><div class="in"><input id="k-i" type="number" min="0" inputmode="numeric"><span>A</span></div></div>
+    </div>
+    <p class="hint" style="margin-top:-8px;margin-bottom:14px"><span class="nl">Capaciteit 0 = zoveel als er past. Stroom = wat je omvormer en laders samen maximaal trekken.</span><span class="en">Capacity 0 = as much as fits. Current = the most your inverter and chargers draw together.</span></p>
+    <div class="f"><label for="k-cell"><span class="nl">Cel</span><span class="en">Cell</span></label><select id="k-cell"></select></div>
+    <label class="chk"><input type="checkbox" id="k-side"><span><span class="nl">Cellen mogen plat op hun brede zijde liggen. Alleen als de datasheet van jouw cel dat toestaat.</span><span class="en">Cells may lie flat on their wide side. Only if your cell's datasheet allows it.</span></span></label>
+    <details class="adv"><summary><span class="nl">Inbouwmarges</span><span class="en">Fitting allowances</span></summary>
+     <div class="row2">
+      <div class="f"><label for="k-bms"><span class="nl">Strook voor BMS en zekering</span><span class="en">Strip for BMS and fuse</span></label><div class="in"><input id="k-bms" type="number" min="0" inputmode="numeric"><span>mm</span></div></div>
+      <div class="f"><label for="k-top"><span class="nl">Boven cellen (busbars, kabels)</span><span class="en">Above cells (busbars, cables)</span></label><div class="in"><input id="k-top" type="number" min="0" inputmode="numeric"><span>mm</span></div></div>
+     </div>
+     <div class="row3">
+      <div class="f"><label for="k-plate"><span class="nl">Klemplaat per kant</span><span class="en">End plate per side</span></label><div class="in"><input id="k-plate" type="number" min="0" inputmode="numeric"><span>mm</span></div></div>
+      <div class="f"><label for="k-gap"><span class="nl">Tussen cellen</span><span class="en">Between cells</span></label><div class="in"><input id="k-gap" type="number" min="0" step="0.5" inputmode="decimal"><span>mm</span></div></div>
+      <div class="f"><label for="k-edge"><span class="nl">Rand rondom</span><span class="en">Edge all round</span></label><div class="in"><input id="k-edge" type="number" min="0" inputmode="numeric"><span>mm</span></div></div>
+     </div>
+    </details>
+   </div>
+
+   <div class="res">
+    <div class="card" style="display:grid;gap:16px">
+     <div class="big">
+      <div class="b1"><div class="k"><span class="nl">Opzet</span><span class="en">Layout</span></div><div class="v" id="k-cfg"></div><div class="s" id="k-cellname"></div></div>
+      <div class="b2"><div class="k"><span class="nl">Capaciteit</span><span class="en">Capacity</span></div><div class="v" id="k-cap"></div><div class="s" id="k-kwh"></div></div>
+     </div>
+     <svg id="pk-svg" viewBox="0 0 640 360" role="img" aria-label="Bovenaanzicht van de accu-opzet"></svg>
+     <div class="facts">
+      <div><b id="k-n"></b><span><span class="nl">Cellen</span><span class="en">Cells</span></span></div>
+      <div><b id="k-kg"></b><span><span class="nl">Gewicht cellen</span><span class="en">Cell weight</span></span></div>
+      <div><b id="k-foot"></b><span><span class="nl">Blok L × D × H</span><span class="en">Block L × D × H</span></span></div>
+      <div><b id="k-imax"></b><span><span class="nl">Max. continu (cellen)</span><span class="en">Max. continuous (cells)</span></span></div>
+     </div>
+     <p class="why" id="k-why"></p>
+     <p class="warn" id="k-warn"></p>
+     <button type="button" class="go" id="k-go"></button>
+    </div>
+    <div class="card">
+     <h3><span class="nl">Alle cellen vergeleken</span><span class="en">All cells compared</span></h3>
+     <div class="scroll"><table class="alt" id="k-alt"></table></div>
+     <p class="small"><span class="nl">Celmaten en stroomgrenzen uit de datasheets van de fabrikant (zie bronnen onderaan). Controleer altijd de datasheet van jouw partij cellen.</span><span class="en">Cell dimensions and current limits from the manufacturer's datasheets (see sources below). Always check the datasheet for your batch of cells.</span></p>
+    </div>
+   </div>
+  </div>
+
+  <style>
+  .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:170px;position:relative;margin-top:8px}
+  .months .m{display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer;background:none;border:0;padding:0}
+  .months .m i{display:block;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--mute) 45%,transparent)}
+  .months .m.ok i{background:var(--red)}
+  .months .m.sel i{outline:2px solid var(--ink);outline-offset:1px}
+  .months .need{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none}
+  .months .need span{position:absolute;right:0;top:-20px;font-size:12px;background:var(--panel);padding:0 4px}
+  .mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+  .sched{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+  .sched th,.sched td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+  .sched th{font-size:13px;color:var(--mute);font-weight:600}
+  .sched input,.sched select{width:5.6em;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 8px;min-height:38px}
+  .sched td.r{font-weight:800}
+  .sched .sub{display:block;font-size:13px;color:var(--mute);font-weight:400}
+  </style>
+
+  <div class="grid2 panel" id="p-zon" hidden>
+   <div class="card">
+    <h3><span class="nl">Waar en wanneer reis je?</span><span class="en">Where and when do you travel?</span></h3>
+    <div class="row2">
+     <div class="f"><label for="z-loc"><span class="nl">Gebied</span><span class="en">Region</span></label><select id="z-loc"></select></div>
+     <div class="f"><label for="z-mon"><span class="nl">Ontwerpmaand</span><span class="en">Design month</span></label><select id="z-mon"></select></div>
+    </div>
+    <div class="f" id="z-own-f"><label for="z-own"><span class="nl">Eigen zonuren per dag</span><span class="en">Own sun hours per day</span></label><div class="in"><input id="z-own" type="number" min="0.2" step="0.1" inputmode="decimal"><span>kWh/m²</span></div></div>
+    <p class="hint" style="margin:-6px 0 14px"><span class="nl">Kies de minst zonnige maand waarin je nog op zonnepanelen wilt rekenen. We rekenen met platte panelen, zoals op een camper- of bootdak. Staan ze schuin op het zuiden (tuinhuis, strandhuis), dan is de opbrengst buiten de zomer hoger.</span><span class="en">Pick the least sunny month in which you still want to rely on solar. We assume flat panels, as on a van or boat roof. Tilted towards the south (garden house, beach hut), yield outside summer is higher.</span></p>
+
+    <h3><span class="nl">Wat moeten de panelen leveren?</span><span class="en">What must the panels deliver?</span></h3>
+    <div class="row3">
+     <div class="f"><label for="z-acc"><span class="nl">Accu om te laden</span><span class="en">Battery to charge</span></label><select id="z-acc"></select></div>
+     <div class="f"><label for="z-soc"><span class="nl">Vanaf laadtoestand</span><span class="en">From state of charge</span></label><div class="in"><input id="z-soc" type="number" min="0" max="95" step="5" inputmode="numeric"><span>%</span></div></div>
+     <div class="f"><label for="z-days"><span class="nl">Weer vol in</span><span class="en">Full again in</span></label><div class="in"><input id="z-days" type="number" min="1" step="1" inputmode="numeric"><span>d</span></div></div>
+    </div>
+    <p class="hint" style="margin:-6px 0 14px" id="z-from"></p>
+
+    <h3><span class="nl">Paneel en dak</span><span class="en">Panel and roof</span></h3>
+    <div class="row3">
+     <div class="f"><label for="z-wp"><span class="nl">Vermogen</span><span class="en">Power</span></label><div class="in"><input id="z-wp" type="number" min="10" inputmode="numeric"><span>Wp</span></div></div>
+     <div class="f"><label for="z-pl"><span class="nl">Lengte</span><span class="en">Length</span></label><div class="in"><input id="z-pl" type="number" min="100" inputmode="numeric"><span>mm</span></div></div>
+     <div class="f"><label for="z-pw"><span class="nl">Breedte</span><span class="en">Width</span></label><div class="in"><input id="z-pw" type="number" min="100" inputmode="numeric"><span>mm</span></div></div>
+     <div class="f"><label for="z-voc">Voc</label><div class="in"><input id="z-voc" type="number" min="1" step="0.1" inputmode="decimal"><span>V</span></div></div>
+     <div class="f"><label for="z-vmp">Vmp</label><div class="in"><input id="z-vmp" type="number" min="1" step="0.1" inputmode="decimal"><span>V</span></div></div>
+     <div class="f"><label for="z-isc">Isc</label><div class="in"><input id="z-isc" type="number" min="0.1" step="0.1" inputmode="decimal"><span>A</span></div></div>
+    </div>
+    <p class="hint" style="margin:-6px 0 14px"><span class="nl">Voorbeeldwaarden van een gangbaar 200 Wp-paneel. Neem de waarden over van het typeplaatje van jouw paneel.</span><span class="en">Sample values for a common 200 Wp panel. Copy the values from your panel's rating plate.</span></p>
+    <div class="row3">
+     <div class="f"><label for="z-rx"><span class="nl">Dak vrij, lengte</span><span class="en">Free roof, length</span></label><div class="in"><input id="z-rx" type="number" min="0" inputmode="numeric"><span>mm</span></div></div>
+     <div class="f"><label for="z-ry"><span class="nl">Dak vrij, breedte</span><span class="en">Free roof, width</span></label><div class="in"><input id="z-ry" type="number" min="0" inputmode="numeric"><span>mm</span></div></div>
+     <div class="f"><label for="z-mv"><span class="nl">MPPT max. PV-spanning</span><span class="en">MPPT max. PV voltage</span></label><div class="in"><input id="z-mv" type="number" min="20" inputmode="numeric"><span>V</span></div></div>
+    </div>
+   </div>
+
+   <div class="res">
+    <div class="card" style="display:grid;gap:16px">
+     <div class="big">
+      <div class="b1"><div class="k"><span class="nl">Nodig in</span><span class="en">Needed in</span> <span id="z-mname"></span></div><div class="v" id="z-n"></div><div class="s" id="z-wpt"></div></div>
+      <div class="b2"><div class="k"><span class="nl">Past op je dak</span><span class="en">Fits your roof</span></div><div class="v" id="z-fit"></div><div class="s" id="z-fitwp"></div></div>
+     </div>
+     <div>
+      <div class="key"><span><i></i><span class="nl">Genoeg</span><span class="en">Enough</span></span><span><i style="background:color-mix(in srgb,var(--mute) 45%,transparent)"></i><span class="nl">Te weinig</span><span class="en">Too little</span></span><span id="z-chartlab"></span></div>
+      <div class="months" id="z-chart"></div>
+      <div class="mlab" id="z-mlab"></div>
+     </div>
+     <div class="facts">
+      <div><b id="z-mppt"></b><span><span class="nl">Laadregelaar (MPPT)</span><span class="en">Charge controller (MPPT)</span></span></div>
+      <div><b id="z-str"></b><span><span class="nl">Indeling panelen</span><span class="en">Panel wiring</span></span></div>
+      <div><b id="z-vocc"></b><span><span class="nl">Voc bij kou (−10 °C)</span><span class="en">Voc when cold (−10 °C)</span></span></div>
+      <div><b id="z-yr"></b><span><span class="nl">Opbrengst juni / december</span><span class="en">Yield June / December</span></span></div>
+     </div>
+     <p class="why" id="z-why"></p>
+     <p class="warn" id="z-warn"></p>
+     <button type="button" class="go" id="z-go"></button>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel" id="p-schema" hidden>
+   <div class="card">
+    <div class="lh"><h3><span class="nl">Kabelschema van je hele systeem</span><span class="en">Cable schedule for your whole system</span></h3><button type="button" class="btn" id="s-copy"><span class="nl">Kopieer schema</span><span class="en">Copy schedule</span></button></div>
+    <p class="hint" style="margin:0 0 12px"><span class="nl">Stromen komen automatisch uit de andere tabbladen. Pas lengtes aan en overschrijf een stroom als je die beter weet; maak het veld leeg om terug te gaan naar de automatische waarde. Isolatie, installatiemethode, temperatuur, bundeling en zekeringmarge zoals ingesteld bij Kabelkompas.</span><span class="en">Currents come automatically from the other tabs. Adjust lengths and override a current if you know better; clear the field to return to the automatic value. Insulation, installation method, temperature, bunching and fuse margin as set in Cable Compass.</span></p>
+    <div class="scroll"><table class="sched stack" id="s-tab"></table></div>
+    <p class="warn" id="s-warn" style="margin-top:14px"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#pro{background:var(--red);color:#fff}
+.wb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.wb{grid-template-columns:minmax(0,1fr)}}
+.wb p{font-size:18px;max-width:60ch}
+.wb ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.wb li{background:rgba(255,255,255,.12);border-radius:10px;padding:12px 14px}
+.wb li b{display:block}
+.sign{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sign input{flex:1 1 220px;border:0;border-radius:10px;padding:12px 14px;min-height:48px;color:#111;background:#fff}
+.sign button{border:0;border-radius:10px;padding:12px 18px;min-height:48px;font-weight:800;background:#111;color:#fff;cursor:pointer}
+#sg-msg{margin:10px 0 0;font-size:15px}
+</style>
+<section class="band" id="pro">
+ <div class="wrap wb">
+  <div>
+   <h2><span class="nl">Voor bouwers en installateurs</span><span class="en">For builders and installers</span></h2>
+   <p><span class="nl">WattsPlan Pro maakt van je berekening een net projectdossier voor je klant: verbruik, accu-opzet, kabelschema en materiaallijst, met jouw logo erop. Opgeslagen per project, zodat je het volgende ombouwproject in minuten doorrekent.</span><span class="en">WattsPlan Pro turns your calculation into a tidy project file for your customer: daily use, battery layout, cable schedule and shopping list, with your logo on it. Saved per project, so you can work out the next build in minutes.</span></p>
+   <p style="font-size:17px;font-weight:700;margin-top:18px"><span class="nl">WattsPlan Pro is in ontwikkeling.</span><span class="en">WattsPlan Pro is in development.</span></p>
+   <p id="sg-msg" role="status"></p>
+  </div>
+  <ul>
+   <li><b><span class="nl">Projectdossier als pdf</span><span class="en">Project file as PDF</span></b><span class="nl">Met je eigen logo en contactgegevens.</span><span class="en">With your own logo and contact details.</span></li>
+   <li><b><span class="nl">Kabelschema voor het hele systeem</span><span class="en">Cable schedule for the whole system</span></b><span class="nl">Alle kabels en zekeringen in één overzicht.</span><span class="en">Every cable and fuse in one overview.</span></li>
+   <li><b><span class="nl">Projecten bewaren</span><span class="en">Save projects</span></b><span class="nl">Per klant of per voertuigtype.</span><span class="en">Per customer or per vehicle type.</span></li>
+   <li><b><span class="nl">Opleverchecklist</span><span class="en">Handover checklist</span></b><span class="nl">Om samen met de klant af te tekenen.</span><span class="en">To sign off together with the customer.</span></li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .no{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:22px;border-radius:5px;background:var(--red)}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:700;overflow-x:auto}
+</style>
+<section class="band" id="uitleg">
+ <div class="wrap">
+  <h2><span class="nl">Zo rekenen we</span><span class="en">How it works</span></h2>
+  <h3><span class="nl">Kabel en zekering: drie controles, de strengste wint</span><span class="en">Cable and fuse: three checks, the strictest wins</span></h3>
+  <div class="steps">
+   <div class="step"><div class="no">1</div><h3><span class="nl">Zekering</span><span class="en">Fuse</span></h3><p class="mute"><span class="nl">Ib ≤ In: de zekering is minstens de ontwerpstroom, afgerond naar de eerstvolgende standaardmaat. Standaard met een marge van 1,25 voor continue belasting; instelbaar. Bij omvormers en aanloopstromen gaat de handleiding van de fabrikant voor. DC-zekeringen moeten de kortsluitstroom van de accu kunnen onderbreken.</span><span class="en">Ib ≤ In: the fuse is at least the design current, rounded up to the next standard size. By default with a 1.25 margin for continuous load; adjustable. For inverters and inrush currents the manufacturer's manual takes precedence. DC fuses must be able to break the battery's short-circuit current.</span></p></div>
+   <div class="step"><div class="no">2</div><h3><span class="nl">Belastbaarheid</span><span class="en">Current capacity</span></h3><p class="mute"><span class="nl">In ≤ Iz: de kabel moet de zekeringstroom dragen. Iz komt uit IEC 60364-5-52 voor de gekozen isolatie en installatiemethode, gecorrigeerd voor omgevingstemperatuur en bundeling. De zekering beschermt de kabel, niet het apparaat.</span><span class="en">In ≤ Iz: the cable must carry the fuse rating. Iz comes from IEC 60364-5-52 for the chosen insulation and installation method, corrected for ambient temperature and bunching. The fuse protects the cable, not the device.</span></p></div>
+   <div class="step"><div class="no">3</div><h3><span class="nl">Spanningsval</span><span class="en">Voltage drop</span></h3><p class="mute"><span class="nl">Over heen- en retourleiding samen blijft het verlies onder je ontwerpdoel: standaard 2% voor DC en 3% voor 230 V AC. Op 12 V weegt dit het zwaarst. De dikste uitkomst van de drie wint.</span><span class="en">Across the outgoing and return conductor together, the loss stays below your design target: 2% for DC and 3% for 230 V AC by default. At 12 V this matters most. The thickest result of the three wins.</span></p></div>
+  </div>
+  <div class="cols">
+   <div>
+    <h3><span class="nl">Waarom 12 V zo veel dikkere kabel vraagt</span><span class="en">Why 12 V needs so much thicker cable</span></h3>
+    <p class="mute"><span class="nl">Hetzelfde vermogen geeft op 12 V vier keer zoveel stroom als op 48 V. En 2% van 12 V is maar 0,24 V. Hieronder de benodigde doorsnede voor een omvormer van 2000 W op 2 meter, volgens deze calculator:</span><span class="en">The same power draws four times the current at 12 V as at 48 V, and 2% of 12 V is only 0.24 V. Below is the size needed for a 2000 W inverter at 2 metres, according to this calculator:</span></p>
+    <div class="bars" id="cmp"></div>
+   </div>
+   <div>
+    <h3><span class="nl">De formule voor spanningsval</span><span class="en">The voltage drop formula</span></h3>
+    <div class="formula">ΔU = 2 × L × I × ρ ÷ A</div>
+    <p class="mute"><span class="nl">ΔU is de spanningsval in volt, L de enkele lengte in meter, I de stroom, A de doorsnede in mm². De 2 staat voor heen en terug. Koper heeft bij 20 °C een ρ van 0,0175 Ω·mm²/m, maar een belaste kabel is warmer. Daarom rekenen we, zoals IEC 60364-5-52 voorschrijft, met 1,25 × die waarde: ρ = 0,0225. Bij 230 V AC: ΔU = 2 × L × I × (ρ × cos φ ÷ A + X × sin φ), met X = 0,08 mΩ/m.</span><span class="en">ΔU is the voltage drop in volts, L the one-way length in metres, I the current, A the cross-section in mm². The 2 covers there and back. Copper has a ρ of 0.0175 Ω·mm²/m at 20 °C, but a loaded cable runs warmer, so as IEC 60364-5-52 specifies we use 1.25 × that value: ρ = 0.0225. At 230 V AC: ΔU = 2 × L × I × (ρ × cos φ ÷ A + X × sin φ), with X = 0.08 mΩ/m.</span></p>
+   </div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+   <div>
+    <h3><span class="nl">Zonnepanelen: de minst zonnige maand bepaalt</span><span class="en">Solar: the least sunny month decides</span></h3>
+    <p class="mute"><span class="nl">Per dag moeten de panelen je verbruik leveren plus een deel van de accu terugladen. Eén paneel levert per dag: Wp × instraling op het platte dak (kWh/m²) × 0,75. De instraling per maand komt uit meetreeksen van Météo-France en klimaattabellen. De laadregelaar rekenen we als totaal Wp ÷ accuspanning, de serieschakeling zo dat de Voc bij −10 °C (Voc × 1,15) onder het maximum van de MPPT blijft en de Vmp ruim boven de laadspanning ligt.</span><span class="en">Each day the panels must supply your use plus part of the battery recharge. One panel yields per day: Wp × irradiation on the flat roof (kWh/m²) × 0.75. Monthly irradiation comes from Météo-France measurement series and climate tables. The charge controller is total Wp ÷ battery voltage; the series string is chosen so the Voc at −10 °C (Voc × 1.15) stays below the MPPT maximum and the Vmp sits well above the charge voltage.</span></p>
+   </div>
+   <div>
+    <h3><span class="nl">Kabelschema: elke kabel dezelfde drie controles</span><span class="en">Cable schedule: every cable the same three checks</span></h3>
+    <p class="mute"><span class="nl">Het schema haalt de stromen uit je verbruik, omvormer, laadregelaar en accu-opzet, en rekent elke kabel door met dezelfde controles als hierboven: zekering, belastbaarheid en spanningsval. De PV-kabel rekenen we op de stringspanning, zodat die vaak een stuk dunner kan.</span><span class="en">The schedule takes the currents from your daily use, inverter, charge controller and battery layout, and checks each cable the same way as above: fuse, current capacity and voltage drop. The PV cable is calculated at string voltage, so it can often be a lot thinner.</span></p>
+   </div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+   <div>
+    <h3><span class="nl">Accucapaciteit: verbruik, gedeeld door wat je mag gebruiken</span><span class="en">Battery capacity: use, divided by what you may use</span></h3>
+    <p class="mute"><span class="nl">Per apparaat: watt × uren × aantal. Apparaten op 230 V tellen we via de omvormer met 90% rendement. Dat dagtotaal maal het aantal dagen zonder laden, gedeeld door het bruikbare deel van de accu, geeft de capaciteit in Wh. Gedeeld door de systeemspanning (12,8, 25,6 of 51,2 V voor LiFePO4) krijg je Ah. Zonnepanelen: dagverbruik ÷ (zonuren × 0,75), waarbij 0,75 grofweg de verliezen in laadregelaar, hoek, warmte en vuil afdekt.</span><span class="en">Per device: watts × hours × quantity. Mains devices go through the inverter at 90% efficiency. That daily total times the days without charging, divided by the battery's usable share, gives the capacity in Wh. Divided by the system voltage (12.8, 25.6 or 51.2 V for LiFePO4) you get Ah. Solar: daily use ÷ (sun hours × 0.75), where 0.75 roughly covers losses in the charge controller, angle, heat and dirt.</span></p>
+   </div>
+   <div>
+    <h3><span class="nl">Accu-opzet: cellen in serie en parallel</span><span class="en">Battery layout: cells in series and parallel</span></h3>
+    <p class="mute"><span class="nl">Een LiFePO4-cel is 3,2 V. Voor 12 V zet je er 4 in serie (4S), voor 24 V 8 en voor 48 V 16. Meer capaciteit krijg je door groepen cellen parallel te zetten (2P, 3P). We proberen elke cel rechtop in beide richtingen, met klemplaten aan de uiteinden van elke rij, en kiezen de opzet die je doel haalt met de minste cellen. Cellen moeten samengeklemd worden volgens de datasheet en mogen nooit met de polen naar beneden.</span><span class="en">A LiFePO4 cell is 3.2 V. For 12 V you put 4 in series (4S), 8 for 24 V and 16 for 48 V. You get more capacity by putting groups of cells in parallel (2P, 3P). We try every cell upright in both directions, with end plates at each end of every row, and pick the layout that meets your target with the fewest cells. Cells must be clamped as the datasheet specifies and must never be mounted terminals down.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#faq .wrap{max-width:860px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:16px 18px;min-height:44px;list-style-position:inside}
+details p{margin:0;padding:0 18px 16px;color:var(--mute)}
+</style>
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2><span class="nl">Veelgestelde vragen</span><span class="en">Frequently asked questions</span></h2>
+  <details><summary><span class="nl">Vul ik de enkele of de totale kabellengte in?</span><span class="en">Do I enter the one-way or total cable length?</span></summary><p><span class="nl">De enkele lengte, van accu tot apparaat. De calculator telt de minkabel er zelf bij. Liggen plus en min heel verschillend, neem dan de langste.</span><span class="en">One way, from battery to device. The calculator adds the negative cable itself. If positive and negative differ a lot, use the longer one.</span></p></details>
+  <details><summary><span class="nl">Waar komt de zekering?</span><span class="en">Where does the fuse go?</span></summary><p><span class="nl">In de pluskabel, zo dicht mogelijk bij de accu. Dan is de hele kabel beschermd als hij ergens beschadigt.</span><span class="en">In the positive cable, as close to the battery as possible, so the whole cable is protected if it gets damaged anywhere.</span></p></details>
+  <details><summary><span class="nl">Mijn omvormer-handleiding noemt een andere kabel. Wat nu?</span><span class="en">My inverter manual lists a different cable. Now what?</span></summary><p><span class="nl">Volg de handleiding van de fabrikant: die kent de piekstromen en de aansluitingen van zijn apparaat. Gebruik deze calculator als controle en voor alles wat de handleiding niet noemt.</span><span class="en">Follow the manufacturer's manual: it knows the peak currents and terminals of its device. Use this calculator as a check and for everything the manual doesn't cover.</span></p></details>
+  <details><summary><span class="nl">Is 24 V beter dan 12 V?</span><span class="en">Is 24 V better than 12 V?</span></summary><p><span class="nl">Voor grotere systemen vaak wel: de helft van de stroom, dus dunnere kabels en minder warmte. Wel moet al je apparatuur 24 V aankunnen, of je hebt een omvormer van 24 naar 12 V nodig.</span><span class="en">For larger systems often yes: half the current, so thinner cables and less heat. But all your equipment must handle 24 V, or you need a 24-to-12 V converter.</span></p></details>
+  <details><summary><span class="nl">Waarom zelf cellen en niet een kant-en-klare accu?</span><span class="en">Why your own cells and not a ready-made battery?</span></summary><p><span class="nl">Losse cellen passen in vormen waar een standaard accubak niet in past, en je kiest zelf BMS en capaciteit. Een kant-en-klare accu is eenvoudiger en heeft garantie op het geheel. Voor wie geen ervaring heeft met lithium is dat vaak de betere keuze.</span><span class="en">Loose cells fit shapes a standard battery case won't, and you choose the BMS and capacity yourself. A ready-made battery is simpler and comes with a warranty on the whole thing. For anyone without lithium experience that is often the better choice.</span></p></details>
+  <details><summary><span class="nl">Moeten de cellen echt geklemd worden?</span><span class="en">Do the cells really need clamping?</span></summary><p><span class="nl">Prismatische cellen zetten iets uit tijdens laden en ontladen. Fabrikanten testen hun cycli onder een vaste klemdruk; die staat in de datasheet. Reken daarom altijd ruimte in voor klemplaten en draadstangen.</span><span class="en">Prismatic cells swell slightly during charging and discharging. Manufacturers test their cycle life under a set clamping force, listed in the datasheet. Always allow room for end plates and threaded rods.</span></p></details>
+  <details><summary><span class="nl">Hoe groot moet mijn BMS zijn?</span><span class="en">How big should my BMS be?</span></summary><p><span class="nl">Minstens de maximale continue stroom van je omvormer en laders samen, liefst met wat marge. De cellen zelf moeten die stroom ook aankunnen: kijk naar de maximale continue stroom in de datasheet, die verschilt per type.</span><span class="en">At least the maximum continuous current of your inverter and chargers together, ideally with some margin. The cells themselves must handle that current too: check the maximum continuous current in the datasheet, which differs per type.</span></p></details>
+  <details><summary><span class="nl">Werkt dit ook voor een boot, tuinhuis of stacaravan?</span><span class="en">Does this also work for a boat, garden house or static caravan?</span></summary><p><span class="nl">Ja, de natuurkunde is overal hetzelfde: verbruik, accu, zon, kabels en zekeringen reken je voor elke off-grid plek op dezelfde manier uit. Wel gelden per toepassing eigen regels. Voor boten is dat onder meer ISO 13297, en een vaste 230 V-installatie in een gebouw valt in Nederland onder NEN 1010. Laat het eindresultaat daaraan toetsen.</span><span class="en">Yes, the physics is the same everywhere: daily use, battery, solar, cables and fuses work out the same way for any off-grid place. Each application has its own rules though: for boats this includes ISO 13297, and a fixed 230 V installation in a building falls under the national wiring rules (in the Netherlands NEN 1010). Have the final design checked against them.</span></p></details>
+  <details><summary><span class="nl">Waarom rekenen jullie met platte panelen?</span><span class="en">Why do you assume flat panels?</span></summary><p><span class="nl">Op een camper- of bootdak liggen panelen bijna altijd plat. Schuin op de zon gericht levert in de winter flink meer op, maar dat lukt alleen met een kantelbare montage of een los paneel naast de camper.</span><span class="en">On a van or boat roof panels almost always lie flat. Tilted towards the sun they yield a lot more in winter, but only with a tilting mount or a loose panel beside the van.</span></p></details>
+  <details><summary><span class="nl">Wat is AWG?</span><span class="en">What is AWG?</span></summary><p><span class="nl">De Amerikaanse kabelmaat. Hoe lager het getal, hoe dikker de kabel. We tonen de AWG-maat die minstens zo dik is als de berekende mm².</span><span class="en">The American wire gauge. The lower the number, the thicker the wire. We show the AWG size at least as thick as the calculated mm².</span></p></details>
+ </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:80ch;margin:0 0 12px;font-size:15px}
+footer details{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent);color:var(--bg)}
+footer details p{color:var(--bg);opacity:.85}
+footer .scroll{overflow-x:auto;padding:0 18px 16px}
+footer table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+footer td,footer th{padding:4px 12px 4px 0;text-align:left;white-space:nowrap}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <p><b>WattsPlan</b> · <span class="nl">Rekenhulp, geen installatieontwerp. Volg altijd de handleiding van de fabrikant en de geldende normen, en laat je installatie controleren door een vakkundig persoon.</span><span class="en">A calculation aid, not an installation design. Always follow the manufacturer's manual and applicable standards, and have your installation checked by a qualified person.</span></p>
+  <p><a href="/privacy.html"><span class="nl">Privacy</span><span class="en">Privacy</span></a> · © 2026 WattsPlan</p>
+  <details><summary><span class="nl">Aannames achter de berekening</span><span class="en">Assumptions behind the calculation</span></summary>
+   <p><span class="nl">Scope: koperen kabel, 12/24/48 V DC en 230 V AC enkelfase; geen 400 V/3-fase. Stroom: DC-apparaat I = P ÷ U, omvormer I = P ÷ (U × 0,9) tenzij de fabrikant een ander rendement opgeeft, 230 V I = P ÷ (U × cos φ). Spanningsval met ρ = 0,0225 Ω·mm²/m (1,25 × 0,0175, koper bij bedrijfstemperatuur) en bij AC X = 0,08 mΩ/m. Beveiliging: Ib ≤ In ≤ Iz, met instelbare marge op Ib. Belastbaarheid Iz: IEC 60364-5-52, koper, twee belaste aders, 30 °C; methode B1 en C uit tabel B.52.2 (PVC) en B.52.3 (XLPE), methode E uit B.52.10 en B.52.12. Correctie voor omgevingstemperatuur volgens tabel B.52.14 en voor bundeling volgens tabel B.52.17. Deze referentiewaarden gelden voor de genoemde installatiemethoden; voor fijndradige camperkabel, slechte ventilatie of kabel in isolatiemateriaal gaat de datasheet van de fabrikant voor. Controleer ook I2 ≤ 1,45 × Iz (IEC 60364-4-43) en het onderbrekingsvermogen van DC-zekeringen.</span><span class="en">Scope: copper cable, 12/24/48 V DC and 230 V single-phase AC; no 400 V/3-phase. Current: DC load I = P ÷ U, inverter I = P ÷ (U × 0.9) unless the manufacturer states another efficiency, 230 V I = P ÷ (U × cos φ). Voltage drop with ρ = 0.0225 Ω·mm²/m (1.25 × 0.0175, copper at operating temperature) and for AC X = 0.08 mΩ/m. Protection: Ib ≤ In ≤ Iz, with an adjustable margin on Ib. Current capacity Iz: IEC 60364-5-52, copper, two loaded conductors, 30 °C; methods B1 and C from table B.52.2 (PVC) and B.52.3 (XLPE), method E from B.52.10 and B.52.12. Ambient temperature correction per table B.52.14 and bunching per table B.52.17. These reference values apply to the stated installation methods; for fine-stranded van cable, poor ventilation or cable in thermal insulation the manufacturer's datasheet takes precedence. Also check I2 ≤ 1.45 × Iz (IEC 60364-4-43) and the breaking capacity of DC fuses.</span></p>
+   <p><span class="nl">Referentienormen: IEC 60364-5-52 (kabelkeuze en belastbaarheid), IEC 60364-4-43 (overstroombeveiliging), IEC 60228 (geleiders), EN 1648-1 en EN 1648-2 (laagspanningsinstallaties in caravans en campers). De toepasselijkheid verschilt per onderdeel. Bronnen tabelwaarden: <a href="https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf">Eupen, technische gegevens volgens IEC 60364-5-52</a> · <a href="https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing">Electrical Installation Guide (tabel B.52.14)</a> · <a href="https://docs.aveva.com/bundle/electrical/page/880193.html">spanningsval volgens IEC</a>.</span><span class="en">Reference standards: IEC 60364-5-52 (cable selection and current capacity), IEC 60364-4-43 (overcurrent protection), IEC 60228 (conductors), EN 1648-1 and EN 1648-2 (extra-low-voltage installations in caravans and motor caravans). Applicability differs per component. Table sources: <a href="https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf">Eupen technical data per IEC 60364-5-52</a> · <a href="https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing">Electrical Installation Guide (table B.52.14)</a> · <a href="https://docs.aveva.com/bundle/electrical/page/880193.html">IEC voltage drop</a>.</span></p>
+   <div class="scroll"><table id="captab"></table></div>
+  </details>
+  <details><summary><span class="nl">Bronnen cel- en zongegevens</span><span class="en">Cell and solar data sources</span></summary>
+   <p id="srcs"></p>
+  </details>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== CONFIG ===== */
+const RHO=0.0225;            // koper bij bedrijfstemperatuur: 1,25 × 0,0175 Ω·mm²/m (IEC 60364-5-52, spanningsval)
+const XL=0.00008;            // reactantie per meter (Ω/m) voor 230 V AC
+const INV_EFF=0.9;           // omvormerrendement, tenzij de fabrikant anders opgeeft
+const VAC=230;
+// IEC 60364-5-52, koper, twee belaste aders, 30 °C: B1 en C uit tabel B.52.2/B.52.3, E uit B.52.10/B.52.12
+const SIZES=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150];
+const IZ={
+ pvc:{B1:[17.5,24,32,41,57,76,101,125,151,192,232,269,300],C:[19.5,27,36,46,63,85,112,138,168,213,258,299,344],E:[22,30,40,51,70,94,119,148,180,232,282,328,379]},
+ xlpe:{B1:[23,31,42,54,75,100,133,164,198,253,306,354,393],C:[24,33,45,58,80,107,138,171,209,269,328,382,441],E:[26,36,49,63,86,115,149,185,225,289,352,410,473]}
+};
+// IEC 60364-5-52 tabel B.52.14: omgevingstemperatuur lucht
+const KT={pvc:{10:1.22,15:1.17,20:1.12,25:1.06,30:1,35:0.94,40:0.87,45:0.79,50:0.71,55:0.61,60:0.5},
+ xlpe:{10:1.15,15:1.12,20:1.08,25:1.04,30:1,35:0.96,40:0.91,45:0.87,50:0.82,55:0.76,60:0.71,65:0.65,70:0.58,75:0.5,80:0.41}};
+// IEC 60364-5-52 tabel B.52.17, gebundeld in lucht, op een oppervlak of ingesloten
+const KG={1:1,2:0.8,3:0.7,4:0.65,5:0.6,6:0.57,7:0.54,8:0.52,9:0.5,12:0.45,16:0.41,20:0.38};
+const FUSES=[3,5,7.5,10,15,20,25,30,40,50,60,70,80,100,125,150,175,200,225,250,300,325,350,400,500];
+const MCB=[6,10,13,16,20,25,32,40,50,63,80,100,125];
+const kTemp=(ins,amb)=>{const t=KT[ins];if(t[amb]!=null)return t[amb];const ks=Object.keys(t).map(Number).filter(x=>x>=+amb);return ks.length?t[Math.min(...ks)]:0};
+const kGrp=n=>{const ks=Object.keys(KG).map(Number).filter(x=>x>=+n);return KG[ks.length?Math.min(...ks):20]};
+const AWG=[["16",1.31],["14",2.08],["12",3.31],["10",5.26],["8",8.37],["6",13.3],["4",21.2],["2",33.6],["1",42.4],["1/0",53.5],["2/0",67.4],["3/0",85],["4/0",107],["250 kcmil",127],["300 kcmil",152]];
+const PRESETS=[
+ {nl:"Omvormer 2000 W",en:"Inverter 2000 W",s:{mode:"inv",val:2000,len:1.5,drop:2}},
+ {nl:"Compressorkoelbox",en:"Compressor fridge",s:{mode:"w",val:60,len:5,drop:3}},
+ {nl:"MPPT 30 A naar accu",en:"MPPT 30 A to battery",s:{mode:"a",val:30,len:2,drop:1}},
+ {nl:"Acculader 30 A",en:"Battery charger 30 A",s:{mode:"a",val:30,len:1,drop:1}},
+ {nl:"LED-verlichting",en:"LED lighting",s:{mode:"w",val:40,len:6,drop:3}}
+];
+
+function calc(s){
+ const ac=!!s.ac, V=ac?VAC:+s.v, val=+s.val, L=+s.len, pct=+s.drop;
+ const cos=ac?Math.min(1,Math.max(0.1,+s.cos||1)):1, sin=Math.sqrt(1-cos*cos);
+ if(!(val>0)||!(L>0)||!(V>0)) return null;
+ const I = s.mode==="a"?val : s.mode==="w"||ac?val/(V*cos) : val/(V*INV_EFF);
+ const marg=+s.marg||1, list=ac?MCB:FUSES;
+ const fuse=list.find(f=>f>=I*marg-1e-9);
+ const ins=s.ins==="xlpe"?"xlpe":"pvc", meth=IZ[ins][s.meth]?s.meth:"C";
+ const k=kTemp(ins,+s.amb||30)*kGrp(+s.grp||1);
+ const vdOf=a=>2*L*I*(RHO*cos/a+(ac?XL*sin:0));
+ const maxVd=V*pct/100;
+ const iD=SIZES.findIndex(a=>vdOf(a)<=maxVd);
+ const iC=fuse?IZ[ins][meth].findIndex(c=>c*k>=fuse):-1;
+ const r={I,fuse,k,ac,V,cos,ins,meth,marg,minDrop:iD>=0?SIZES[iD]:null,minCap:iC>=0?SIZES[iC]:null,over:iD<0||iC<0};
+ if(!r.over){
+  const i=Math.max(iD,iC);
+  r.size=SIZES[i];r.izBase=IZ[ins][meth][i];r.cap=r.izBase*k;r.vd=vdOf(r.size);r.vdPct=r.vd/V*100;r.loss=2*L*I*I*RHO/r.size;
+  r.decider=iD===iC?"both":iD>iC?"drop":"cap";
+  const a=AWG.find(([,x])=>x>=r.size);r.awg=a?a[0]:null;
+ }
+ return r;
+}
+
+const $=id=>document.getElementById(id);
+const DEF={v:"12",ac:false,cos:1,mode:"inv",val:2000,len:1.5,drop:"2",ins:"pvc",meth:"C",amb:40,grp:1,marg:"1.25",ambv:2,lang:"nl",tab:"accu",rows:null,zloc:"ams",zmon:3,zown:3,zacc:"calc",zsoc:50,zdays:2,zwp:200,zpl:1480,zpw:680,zvoc:24.3,zvmp:20.2,zisc:11.2,zrx:2400,zry:1500,zmv:100,so:{},sl:{},sd:{},days:1,dod:90,sun:4,kx:500,ky:300,kz:260,kah:200,ki:150,kcell:"auto",kside:false,kbms:80,ktop:40,kplate:15,kgap:1,kedge:10};
+let st={...DEF};
+try{const x=JSON.parse(localStorage.getItem("kk1")||"null");if(x){st={...DEF,...x};
+ if(st.ins!=="pvc"&&st.ins!=="xlpe")st.ins=st.ins==="105"?"xlpe":"pvc";
+ if(!x.ambv){st.amb=Math.max(40,+st.amb||40);st.ambv=2}
+ if(st.lay){if(!x.meth)st.meth=st.lay==="air"?"E":st.lay==="bun"?"B1":"C";if(st.lay==="hot"&&!x.amb)st.amb=50;delete st.lay}}}catch(e){}
+{const E=(k,ok)=>{if(!ok.includes(String(st[k])))st[k]=DEF[k]},N=k=>{if(!(+st[k]>=0)||st[k]===""||st[k]===null)st[k]=DEF[k]};
+ E("v",["12","24","48"]);E("mode",["inv","w","a"]);E("drop",["1","2","3","5"]);E("ins",["pvc","xlpe"]);E("meth",["B1","C","E"]);E("marg",["1","1.25"]);E("lang",["nl","en"]);
+ E("zloc",["ams","lyo","mpl","lis","alj","own"]);E("zacc",["calc","pack"]);
+ ["val","len","cos","amb","grp","days","dod","zmon","zown","zsoc","zdays","zwp","zpl","zpw","zvoc","zvmp","zisc","zrx","zry","zmv","kx","ky","kz","kah","ki","kbms","ktop","kplate","kgap","kedge"].forEach(N);
+ if(+st.zmon>11)st.zmon=DEF.zmon;st.ac=!!st.ac;st.kside=!!st.kside;
+ ["so","sl","sd"].forEach(k=>{if(!st[k]||typeof st[k]!=="object")st[k]={}});
+ if(Array.isArray(st.rows))st.rows=st.rows.filter(r=>r&&typeof r==="object");}
+const save=()=>{try{localStorage.setItem("kk1",JSON.stringify(st))}catch(e){}};
+const L=()=>st.lang;
+const nf=(n,d=0)=>n.toLocaleString(L()==="nl"?"nl-NL":"en-GB",{maximumFractionDigits:d,minimumFractionDigits:d});
+const mm=a=>(L()==="nl"?String(a).replace(".",","):String(a))+" mm²";
+const tx=(nl,en)=>L()==="nl"?nl:en;
+const ftype=f=>st.ac?tx("Installatieautomaat","Circuit breaker"):f<=30?tx("Steekzekering (ATO/ATC)","Blade fuse (ATO/ATC)"):f<=125?tx("MIDI-zekering","MIDI fuse"):tx("MEGA- of ANL-zekering","MEGA or ANL fuse");
+const loadName=()=>{const P=PRESETS.find(p=>p.s.mode===st.mode&&+p.s.val===+st.val);if(P)return P[L()];return st.mode==="a"?nf(+st.val,1)+" A":(st.mode==="inv"?tx("Omvormer ","Inverter "):tx("Apparaat ","Load "))+nf(+st.val)+" W"};
+
+function seg(id,key){
+ const el=$(id);
+ el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(st[key]))));
+}
+function syncForm(){
+ seg("volt","v");seg("mode","mode");seg("drop","drop");
+ $("volt").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(st.ac?b.dataset.v==="ac":b.dataset.v===String(st.v))));
+ $("mode").querySelector('[data-v="inv"]').hidden=!!st.ac;
+ $("cos-f").hidden=!st.ac||st.mode==="a";$("cos").value=st.cos;
+ const AL={30:tx("normtabel","standard table"),40:tx("binnen, hete zomer","indoors, hot summer"),50:tx("afgesloten bak, motorruimte","closed box, engine bay"),60:tx("onder dak in de zon","under roof in the sun")};
+ $("amb").innerHTML=Object.keys(KT[st.ins]).map(t=>`<option value="${t}">${t} °C${AL[t]?" · "+AL[t]:""}</option>`).join("");
+ if(KT[st.ins][st.amb]==null)st.amb=st.ins==="pvc"&&+st.amb>60?60:30;
+ $("grp").innerHTML=Object.keys(KG).map(n=>`<option value="${n}">${n}</option>`).join("");
+ $("val").value=st.val;$("len").value=st.len;$("ins").value=st.ins;$("meth").value=st.meth;$("amb").value=st.amb;$("grp").value=st.grp;$("marg").value=st.marg;
+ $("unit").textContent=st.mode==="a"?"A":"W";
+ document.documentElement.dataset.l=L();document.documentElement.lang=L();
+ $("l-nl").setAttribute("aria-pressed",String(L()==="nl"));$("l-en").setAttribute("aria-pressed",String(L()==="en"));
+ document.querySelectorAll("option[data-nl]").forEach(o=>o.textContent=o.dataset[L()]);
+ $("diag").setAttribute("aria-label",tx("Schema van bron, zekering, kabel en apparaat","Diagram of source, fuse, cable and device"));
+ $("pk-svg").setAttribute("aria-label",tx("Bovenaanzicht van de accu-opzet","Top view of the battery layout"));
+ $("a-lib").setAttribute("aria-label",tx("Apparaat toevoegen","Add device"));
+ $("presets").innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p[L()]}</button>`).join("");
+}
+
+function diagram(r){
+ const w=r&&!r.over?Math.max(3,Math.min(16,Math.sqrt(r.size)*1.35)):4;
+ const lab=r&&!r.over?mm(r.size)+" · "+nf(+st.len,1)+" m":"–";
+ const fl=r&&r.fuse?r.fuse+" A":"–";
+ $("diag").innerHTML=`
+ <rect x="20" y="40" width="120" height="110" rx="10" fill="var(--ink)"/>
+ ${st.ac?"":`<rect x="40" y="28" width="22" height="14" rx="3" fill="var(--red)"/><rect x="98" y="28" width="22" height="14" rx="3" fill="var(--mute)"/>`}
+ <text x="80" y="100" text-anchor="middle" fill="var(--bg)" font-weight="800" font-size="24">${st.ac?"230 V~":st.v+" V"}</text>
+ <text x="80" y="124" text-anchor="middle" fill="var(--bg)" font-size="13">${st.ac?tx("verdeler","distribution"):tx("accu","battery")}</text>
+ <path d="M51 28 V14 H200" fill="none" stroke="var(--red)" stroke-width="${w}" stroke-linecap="round"/>
+ <rect x="200" y="2" width="66" height="24" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="233" y="19" text-anchor="middle" fill="var(--ink)" font-weight="800" font-size="14">${fl}</text>
+ <path d="M266 14 H560 V40" fill="none" stroke="var(--red)" stroke-width="${w}" stroke-linecap="round"/>
+ <path d="M109 150 V176 H560 V150" fill="none" stroke="var(--blk)" stroke-width="${w}" stroke-linecap="round"/>
+ <rect x="462" y="40" width="168" height="110" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="546" y="92" text-anchor="middle" fill="var(--ink)" font-weight="800" font-size="13">${loadName().slice(0,22)}</text>
+ <text x="546" y="112" text-anchor="middle" fill="var(--mute)" font-size="13">${r?nf(r.I,1)+" A":""}</text>
+ <text x="380" y="40" text-anchor="middle" fill="var(--ink)" font-weight="700" font-size="15">${st.ac?"L":"+"} ${lab}</text>
+ <text x="330" y="166" text-anchor="middle" fill="var(--mute)" font-weight="700" font-size="15">${st.ac?"N":"−"} ${lab}</text>`;
+}
+
+function render(){
+ const r=calc(st);
+ diagram(r);
+ const set=(id,t)=>$(id).textContent=t;
+ if(!r){["r-mm","r-awg","r-fuse","r-ftype","r-i","r-vd","r-loss","r-cap","r-why","r-warn","r-tip"].forEach(i=>set(i,i.length<6?"–":""));$("r-list").innerHTML="";return}
+ set("r-i",nf(r.I,1)+" A");
+ set("r-fuse",r.fuse?r.fuse+" A":"> 500 A");set("r-ftype",r.fuse?ftype(r.fuse):"");
+ if(r.over){
+  set("r-mm","> 150 mm²");set("r-awg","");["r-vd","r-loss","r-cap"].forEach(i=>set(i,"–"));set("r-why","");
+  set("r-warn",tx("Geen enkele kabel tot 150 mm² haalt dit. Gebruik twee kabels parallel, maak de kabel korter of kies een hogere systeemspanning.","No single cable up to 150 mm² can do this. Use two cables in parallel, shorten the run or choose a higher system voltage."));
+ }else{
+  set("r-mm",mm(r.size));set("r-awg",r.awg?"≈ AWG "+r.awg:"");
+  set("r-vd",nf(r.vd,2)+" V ("+nf(r.vdPct,1)+"%)");set("r-loss",nf(r.loss,r.loss<10?1:0)+" W");set("r-cap",nf(r.cap)+" A");
+  const coord=`Ib ${nf(r.I,1)} A ≤ In ${r.fuse} A ≤ Iz ${nf(r.cap)} A`;
+  const kTxt=r.k<1?tx(` (tabel ${nf(r.izBase,r.izBase%1?1:0)} A × ${nf(r.k,2)} voor temperatuur en bundeling)`,` (table ${nf(r.izBase,r.izBase%1?1:0)} A × ${nf(r.k,2)} for temperature and bunching)`):"";
+  set("r-why",coord+kTxt+". "+(r.decider==="drop"?tx(`De spanningsval bepaalt de dikte; voor de beveiliging alleen zou ${mm(r.minCap)} genoeg zijn.`,`Voltage drop sets the size; for protection alone ${mm(r.minCap)} would do.`)
+   :r.decider==="cap"?tx(`De beveiliging bepaalt de dikte: de kabel moet ${r.fuse} A kunnen dragen. Voor de spanningsval alleen zou ${mm(r.minDrop)} genoeg zijn.`,`Protection sets the size: the cable must carry ${r.fuse} A. For voltage drop alone ${mm(r.minDrop)} would do.`)
+   :tx("Spanningsval en beveiliging komen hier op dezelfde dikte uit.","Voltage drop and protection arrive at the same size here.")));
+  const w=[];
+  if(st.mode==="inv"&&!st.ac)w.push(tx("Omvormer: de handleiding van de fabrikant gaat voor bij kabel, zekering en piekstromen.","Inverter: the manufacturer's manual takes precedence for cable, fuse and peak currents."));
+  if(!st.ac&&r.fuse>=100)w.push(tx("Kies een DC-zekering met voldoende onderbrekingsvermogen voor de kortsluitstroom van je accu (bij LiFePO4 vaak enkele kA).","Choose a DC fuse with enough breaking capacity for your battery's short-circuit current (often several kA with LiFePO4)."));
+  if(st.ac)w.push(tx("230 V: aanleg en keuring volgens de geldende normen; laat dit controleren door een erkend installateur.","230 V: installation and inspection per applicable standards; have it checked by a qualified electrician."));
+  set("r-warn",w.join(" "));
+ }
+ let tip="";
+ if(!st.ac&&st.mode!=="a"&&st.v!=="48"){const nv=st.v==="12"?"24":"48";const r2=calc({...st,v:nv});if(r2&&!r2.over&&(r.over||r2.size<r.size))tip=tx(`Op ${nv} V zou ${mm(r2.size)} met een zekering van ${r2.fuse} A volstaan.`,`At ${nv} V, ${mm(r2.size)} with a ${r2.fuse} A fuse would do.`)}
+ set("r-tip",tip);
+ const len=Math.ceil(+st.len*2)/2, sz=r.over?"> 150 mm²":mm(r.size);
+ const items=[
+  ...(st.ac?[[nf(len,1)+" m",tx(`kabel 3 × ${sz} (L, N, PE), flexibel`,`cable 3 × ${sz} (L, N, PE), flexible`)]]
+   :[[nf(len,1)+" m",tx(`rode kabel ${sz}, fijndradig`,`red cable ${sz}, fine-stranded`)],[nf(len,1)+" m",tx(`zwarte kabel ${sz}, fijndradig`,`black cable ${sz}, fine-stranded`)]]),
+  ["1×",r.fuse?(st.ac?`${ftype(r.fuse)} ${r.fuse} A`:tx(`${ftype(r.fuse)} ${r.fuse} A met houder`,`${ftype(r.fuse)} ${r.fuse} A with holder`)):"–"],
+  ...(st.ac?[]:[["4×",tx(`kabelschoenen voor ${sz}, passend op je boutmaat`,`cable lugs for ${sz}, to fit your stud size`)]]),
+  ["1×",st.ac?tx("aardlekschakelaar 30 mA in de verdeler","30 mA RCD in the distribution box"):tx("krimpkous in rood en zwart","heat shrink in red and black")]
+ ];
+ $("r-list").innerHTML=items.map(([q,n])=>`<li><span class="q">${q}</span><span class="n">${n}</span><a href="#calc" aria-disabled="true" data-shop>${tx("Link volgt","Link soon")}</a></li>`).join("");
+ $("r-list").dataset.txt=items.map(([q,n])=>q+" "+n).join("\n");
+}
+
+function cmp(){
+ const rows=["12","24","48"].map(v=>[v,calc({v,mode:"inv",val:2000,len:2,drop:2,ins:"pvc",meth:"C",amb:40,grp:1,marg:1.25})]);
+ const max=Math.max(...rows.map(([,r])=>r&&!r.over?r.size:150));
+ $("cmp").innerHTML=rows.map(([v,r])=>`<div class="bar"><b>${v} V</b><i style="width:${(r&&!r.over?r.size:150)/max*100}%"></i><span>${r&&!r.over?mm(r.size):"> 150 mm²"}</span></div>`).join("");
+ $("captab").innerHTML=`<tr><th>mm²</th><th>PVC B1</th><th>PVC C</th><th>PVC E</th><th>XLPE B1</th><th>XLPE C</th><th>XLPE E</th></tr>`+SIZES.map((a,i)=>`<tr><td>${mm(a).replace(" mm²","")}</td>${["pvc","xlpe"].map(n=>["B1","C","E"].map(m=>`<td>${nf(IZ[n][m][i],IZ[n][m][i]%1?1:0)}</td>`).join("")).join("")}</tr>`).join("");
+}
+
+/* ===== Accucapaciteit ===== */
+const VNOM={12:12.8,24:25.6,48:51.2};
+const SER={12:4,24:8,48:16};
+const INV_SIZES=[300,500,800,1200,1600,2000,3000,5000,8000];
+const LIB=[
+ {nl:"Compressorkoelbox",en:"Compressor fridge",w:45,h:8,ac:0},
+ {nl:"LED-verlichting",en:"LED lighting",w:10,h:5,ac:0},
+ {nl:"Waterpomp",en:"Water pump",w:50,h:0.3,ac:0},
+ {nl:"Telefoon laden",en:"Phone charging",w:10,h:2,ac:0,q:2},
+ {nl:"Laptop (USB-C)",en:"Laptop (USB-C)",w:65,h:3,ac:0},
+ {nl:"Dakventilator",en:"Roof fan",w:15,h:4,ac:0},
+ {nl:"Dieselkachel",en:"Diesel heater",w:25,h:6,ac:0},
+ {nl:"4G-router",en:"4G router",w:10,h:10,ac:0},
+ {nl:"Tv",en:"TV",w:40,h:2,ac:0},
+ {nl:"Koffiezetapparaat",en:"Coffee maker",w:1000,h:0.15,ac:1},
+ {nl:"Inductiekookplaat",en:"Induction hob",w:1800,h:0.5,ac:1},
+ {nl:"Föhn",en:"Hair dryer",w:1200,h:0.1,ac:1},
+ {nl:"Waterkoker",en:"Kettle",w:1500,h:0.1,ac:1},
+ {nl:"Elektrische fiets laden",en:"E-bike charging",w:100,h:3,ac:1}
+];
+const DEF_ROWS=[0,1,2,3,4,5,9].map(i=>({n:LIB[i].nl,w:LIB[i].w,h:LIB[i].h,q:LIB[i].q||1,ac:LIB[i].ac}));
+const up=(x,a)=>Math.ceil(x/a-1e-9)*a;
+
+function accu(s){
+ const rows=(s.rows||[]).map(r=>{const raw=(+r.w||0)*(+r.h||0)*(+r.q||0);return{...r,wh:+r.ac?raw/INV_EFF:raw}});
+ const dc=rows.filter(r=>!+r.ac).reduce((a,r)=>a+r.wh,0), ac=rows.filter(r=>+r.ac).reduce((a,r)=>a+r.wh,0);
+ const day=dc+ac, Vn=VNOM[s.v];
+ const capWh=day*(+s.days||1)/((+s.dod||90)/100);
+ const ah=capWh/Vn;
+ const acMax=Math.max(0,...rows.filter(r=>+r.ac).map(r=>+r.w||0));
+ const inv=acMax?INV_SIZES.find(x=>x>=acMax*1.25)||up(acMax*1.25,1000):0;
+ const dcW=rows.filter(r=>!+r.ac).reduce((a,r)=>a+(+r.w||0)*(+r.q||0),0);
+ const peak=(dcW+(acMax/INV_EFF))/Vn;
+ const pv=s.sun>0?up(day/(s.sun*0.75),10):0;
+ const target=up(ah,10);
+ return{rows,dc,ac,day,capWh,ah,inv,acMax,peak,pv,target};
+}
+
+/* ===== Accu-opzet ===== */
+// Datasheetwaarden: l = breedte, t = dikte, h = hoogte incl. polen (mm), kg, c = max continu (× Ah)
+const CELLS=[
+ {id:"LF50K",ah:50,l:135.3,t:29.3,h:185.3,kg:1.395,c:1,src:"https://www.rcscomponents.kiev.ua/datasheets/LF50K32V50AhProduct%20Specification.pdf"},
+ {id:"LF100LA",ah:100,l:160,t:50.1,h:118.5,kg:1.98,c:0.5,ca:1,src:"https://cdn.shopify.com/s/files/1/0575/4562/1663/files/LF100LA_Datasheet.zh-CN.en.pdf"},
+ {id:"LF105",ah:105,l:130.3,t:36.7,h:200.5,kg:1.98,c:1,src:"https://files.batteryjunction.com/frontend/files/EVE/EVE-LF105-Datasheet.pdf"},
+ {id:"LF280K",ah:280,l:173.7,t:72,h:207.2,kg:5.49,c:1,src:"https://www.evemall.eu/power-battery/prismatic-lfp-cell/lf280k-v3"},
+ {id:"MB31",ah:314,l:173.7,t:71.7,h:207.2,kg:5.6,c:0.5,src:"https://www.evemall.eu/power-battery/prismatic-lfp-cell/mb31"}
+];
+const ROWGAP=10;
+
+function orients(s,c){
+ const X=s.kx-2*s.kedge-s.kbms, Y=s.ky-2*s.kedge, Z=s.kz, p=+s.kplate, g=+s.kgap, top=+s.ktop, o=[];
+ const per=(len)=>Math.max(0,Math.floor((len-2*p+g)/(c.t+g)));
+ const cnt=(len,u)=>Math.max(0,Math.floor((len+ROWGAP)/(u+ROWGAP)));
+ if(c.h+top<=Z){
+  o.push({k:"ux",per:per(X),lanes:cnt(Y,c.l),H:c.h+top});
+  o.push({k:"uy",per:per(Y),lanes:cnt(X,c.l),H:c.h+top});
+ }
+ if(s.kside){
+  const st=per(Z);
+  if(st>0){o.push({k:"fx",per:st,lanes:cnt(X,c.h+top)*cnt(Y,c.l),gx:cnt(X,c.h+top),gy:cnt(Y,c.l),H:Math.min(Z,st*(c.t+g)-g+2*p)});
+   o.push({k:"fy",per:st,lanes:cnt(Y,c.h+top)*cnt(X,c.l),gx:cnt(X,c.l),gy:cnt(Y,c.h+top),H:Math.min(Z,st*(c.t+g)-g+2*p)})}
+ }
+ return o.map(x=>({...x,max:x.per*x.lanes})).filter(x=>x.max>0);
+}
+
+function packCell(s,c){
+ const S=SER[s.v], os=orients(s,c);
+ const tgt=+s.kah||0, I=+s.ki||0;
+ const pCur=I>0?Math.ceil(I/(c.ah*c.c)-1e-9):1;
+ const pNeed=tgt>0?Math.ceil(tgt/c.ah-1e-9):0;
+ const tooTall=c.h+(+s.ktop)>s.kz && !s.kside;
+ let best=null;
+ for(const o of os){
+  const pMax=Math.floor(o.max/S);
+  let P=tgt>0?Math.max(pNeed,pCur,1):pMax;
+  if(tgt===0&&P<pCur)continue;
+  if(P<1||P>pMax)continue;
+  const N=S*P, lanes=Math.ceil(N/o.per), per=Math.ceil(N/lanes);
+  const p=+s.kplate,g=+s.kgap,top=+s.ktop;
+  let bx,by;
+  if(o.k==="ux"){bx=per*c.t+(per-1)*g+2*p;by=lanes*c.l+(lanes-1)*ROWGAP}
+  else if(o.k==="uy"){by=per*c.t+(per-1)*g+2*p;bx=lanes*c.l+(lanes-1)*ROWGAP}
+  else{const fu=c.h+top;const nx=o.k==="fx"?Math.min(lanes,o.gx):Math.min(lanes,o.gx);const ny=Math.ceil(lanes/nx);
+   if(o.k==="fx"){bx=nx*fu+(nx-1)*ROWGAP;by=ny*c.l+(ny-1)*ROWGAP}else{bx=nx*c.l+(nx-1)*ROWGAP;by=ny*fu+(ny-1)*ROWGAP}}
+  const H=o.k[0]==="u"?c.h+top:per*c.t+(per-1)*g+2*p;
+  const r={fit:true,c,o,S,P,N,lanes,per,bx,by,H,ah:P*c.ah,kwh:P*c.ah*VNOM[s.v]/1000,kg:N*c.kg,imax:P*c.ah*c.c,pCur,pNeed,vol:bx*by*H};
+  if(!best||r.vol<best.vol||(o.k[0]==="u"&&best.o.k[0]!=="u"&&r.N===best.N))best=r;
+ }
+ if(best)return best;
+ const maxCells=Math.max(0,...os.map(o=>o.max));
+ const why=tooTall?"tall":maxCells<S?"few":"cap";
+ return{fit:false,c,why,maxCells,pMax:Math.floor(maxCells/S),pNeed:Math.max(pNeed,pCur,1)};
+}
+
+function pack(s){
+ const all=CELLS.map(c=>packCell(s,c));
+ const ok=all.filter(r=>r.fit);
+ const tgt=+s.kah||0;
+ ok.sort(tgt>0?(a,b)=>a.N-b.N||a.kg-b.kg:(a,b)=>b.kwh-a.kwh||a.N-b.N);
+ let sel=s.kcell&&s.kcell!=="auto"?all.find(r=>r.c.id===s.kcell):ok[0]||null;
+ return{all,sel,best:ok[0]||null};
+}
+
+/* ===== UI: accu ===== */
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function accuRows(){
+ $("a-rows").innerHTML=st.rows.map((r,i)=>`<div class="ar" data-i="${i}">
+  <input data-k="n" value="${esc(r.n)}" aria-label="${tx("Apparaat","Device")}">
+  <input data-k="w" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.w)}" aria-label="Watt">
+  <input data-k="h" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.h)}" aria-label="${tx("Uur per dag","Hours per day")}">
+  <input class="q" data-k="q" type="number" min="0" step="1" inputmode="numeric" value="${esc(r.q)}" aria-label="${tx("Aantal","Quantity")}">
+  <select class="t" data-k="ac" aria-label="DC/AC"><option value="0"${+r.ac?"":" selected"}>DC</option><option value="1"${+r.ac?" selected":""}>230 V</option></select>
+  <button type="button" class="x" data-del aria-label="${tx("Verwijder","Remove")}">×</button></div>`).join("");
+ $("a-lib").innerHTML=`<option value="">${tx("Kies een apparaat…","Choose a device…")}</option>`+LIB.map((d,i)=>`<option value="${i}">${d[L()]} · ${d.w} W</option>`).join("")+`<option value="x">${tx("Eigen apparaat","Custom device")}</option>`;
+}
+function accuRender(){
+ const a=accu(st), set=(id,t)=>$(id).textContent=t;
+ set("a-ah",a.day?"≥ "+nf(a.ah)+" Ah":"–");
+ set("a-wh",a.day?nf(a.capWh)+" Wh · "+st.v+" V LiFePO4":"");
+ set("a-day",nf(a.day)+" Wh");
+ set("a-split",`DC ${nf(a.dc)} Wh · 230 V ${nf(a.ac)} Wh`);
+ const mx=Math.max(1,...a.rows.map(r=>r.wh));
+ $("a-bars").innerHTML=a.rows.slice().sort((x,y)=>y.wh-x.wh).map(r=>`<div class="ub"><span>${esc(r.n||"–")}</span><i class="${+r.ac?"ac":""}" style="width:${r.wh/mx*100}%"></i><span>${nf(r.wh)} Wh</span></div>`).join("");
+ set("a-inv",a.inv?a.inv+" W":tx("Niet nodig","Not needed"));
+ set("a-peak",nf(a.peak)+" A");
+ const zz=solar(st);set("a-pv",zz.nNeed?`${zz.nNeed} × ${st.zwp} Wp`:"–");
+ set("a-kwh",nf(a.capWh/1000,1)+" kWh");
+ set("a-why",a.day?tx(`Met ${nf(+st.days,1)} dag zonder laden en ${st.dod}% bruikbaar heb je minstens ${nf(a.capWh)} Wh nodig. Op ${st.v} V is dat ${nf(a.ah)} Ah; afgerond ${a.target} Ah.${a.inv?` De grootste 230 V-verbruiker is ${a.acMax} W, dus een omvormer van ${a.inv} W geeft wat marge.`:""}`,
+  `With ${nf(+st.days,1)} day without charging and ${st.dod}% usable you need at least ${nf(a.capWh)} Wh. At ${st.v} V that is ${nf(a.ah)} Ah; rounded up ${a.target} Ah.${a.inv?` The largest mains load is ${a.acMax} W, so a ${a.inv} W inverter leaves some margin.`:""}`):"");
+ $("a-go").textContent=tx(`Maak een accu-opzet voor ${a.target} Ah →`,`Make a battery layout for ${a.target} Ah →`);
+ $("a-go").disabled=!a.day;
+}
+
+/* ===== UI: opzet ===== */
+const mmN=n=>nf(n);
+function packRender(){
+ const R=pack(st), r=R.sel, set=(id,t)=>$(id).textContent=t;
+ $("k-cell").innerHTML=`<option value="auto">${tx("Automatisch: beste keuze","Automatic: best choice")}</option>`+CELLS.map(c=>`<option value="${c.id}">EVE ${c.id} · ${c.ah} Ah · ${c.l}×${c.t}×${c.h} mm</option>`).join("");
+ $("k-cell").value=st.kcell;
+ if(!r||!r.fit){
+  set("k-cfg","–");set("k-cellname",r?"EVE "+r.c.id:"");set("k-cap","–");set("k-kwh","");
+  ["k-n","k-kg","k-foot","k-imax"].forEach(i=>set(i,"–"));set("k-why","");
+  set("k-warn",r?noFit(r):tx("Geen enkele cel past met deze maten en eisen. Maak de ruimte groter, verlaag de gewenste capaciteit of kies een lagere spanning.","No cell fits with these dimensions and requirements. Enlarge the space, lower the target capacity or choose a lower voltage."));
+  drawPack(null);$("k-go").hidden=true;
+ }else{
+  set("k-cfg",`${r.S}S${r.P}P`);set("k-cellname",`${r.N} × EVE ${r.c.id} (${r.c.ah} Ah)`);
+  set("k-cap",nf(r.ah)+" Ah");set("k-kwh",`${nf(r.kwh,2)} kWh · ${nf(VNOM[st.v],1)} V`);
+  set("k-n",String(r.N));set("k-kg",nf(r.kg,1)+" kg");
+  set("k-foot",`${mmN(r.bx)} × ${mmN(r.by)} × ${mmN(r.H)}`);set("k-imax",nf(r.imax)+" A");
+  const tgt=+st.kah||0, b=R.best;
+  let why=tgt>0?tx(`Haalt je doel van ${tgt} Ah`,`Meets your target of ${tgt} Ah`):tx("Zoveel als er past","As much as fits");
+  why+=tx(` met ${r.N} cellen in ${r.P} parallelle groep${r.P>1?"en":""} van ${r.S} in serie.`,` with ${r.N} cells in ${r.P} parallel group${r.P>1?"s":""} of ${r.S} in series.`);
+  if(r.P>r.pNeed&&tgt>0&&r.P===r.pCur)why+=tx(` Er is een extra parallelle groep nodig voor de stroom van ${st.ki} A.`,` An extra parallel group is needed for the ${st.ki} A current.`);
+  if(r.o.k[0]==="f")why+=tx(" Cellen liggen plat; klemrichting is verticaal."," Cells lie flat; clamping is vertical.");
+  if(b&&b!==r)why+=tx(` Automatisch zou EVE ${b.c.id} kiezen (${b.N} cellen).`,` Automatic would pick EVE ${b.c.id} (${b.N} cells).`);
+  set("k-why",why);
+  const w=[];
+  if(r.c.ca)w.push(tx("De maximale continue stroom van deze cel vonden we niet in de datasheet; we rekenen voorzichtig met 0,5C. Vraag het na bij de leverancier.","We couldn't find this cell's maximum continuous current in the datasheet; we use a cautious 0.5C. Check with the supplier."));
+  if(+st.ki>0)w.push(tx(`BMS: minstens ${st.ki} A continu, liefst met marge.`,`BMS: at least ${st.ki} A continuous, ideally with margin.`));
+  w.push(tx("Klem de cellen volgens de datasheet en zet een hoofdzekering direct op de pluspool.","Clamp the cells as the datasheet specifies and fit a main fuse right at the positive terminal."));
+  set("k-warn",w.join(" "));
+  drawPack(r);
+  $("k-go").hidden=false;
+  $("k-go").textContent=tx(`Bereken de hoofdkabel voor ${nf(+st.ki||r.imax)} A →`,`Work out the main cable for ${nf(+st.ki||r.imax)} A →`);
+ }
+ $("k-alt").innerHTML=`<tr><th>${tx("Cel","Cell")}</th><th>${tx("Opzet","Layout")}</th><th>Ah</th><th>kWh</th><th>${tx("Cellen","Cells")}</th><th>kg</th><th></th></tr>`+R.all.map(x=>x.fit
+  ?`<tr class="${r&&x.c.id===r.c.id?"sel":""}"><td>EVE ${x.c.id}</td><td>${x.S}S${x.P}P</td><td>${nf(x.ah)}</td><td>${nf(x.kwh,1)}</td><td>${x.N}</td><td>${nf(x.kg,1)}</td><td><button type="button" data-cell="${x.c.id}">${tx("Bekijk","View")}</button></td></tr>`
+  :`<tr class="no"><td>EVE ${x.c.id}</td><td colspan="6">${noFit(x)}</td></tr>`).join("");
+ $("srcs").innerHTML=CELLS.map(c=>`<a href="${c.src}">EVE ${c.id}</a>`).join(" · ")+"<br>"+tx("Instraling","Irradiation")+": "+LOCS.filter(l=>l.src).map(l=>`<a href="${l.src}">${esc(l[L()])}</a>`).join(" · ");
+}
+function noFit(x){
+ const S=SER[st.v];
+ return x.why==="tall"?tx(`Te hoog: ${x.c.h} mm + ${st.ktop} mm boven past niet in ${st.kz} mm.`,`Too tall: ${x.c.h} mm + ${st.ktop} mm above won't fit in ${st.kz} mm.`)
+  :x.why==="few"?tx(`Er passen maar ${x.maxCells} cellen; voor ${st.v} V zijn er ${S} nodig.`,`Only ${x.maxCells} cells fit; ${st.v} V needs ${S}.`)
+  :tx(`Past niet: ruimte voor ${x.pMax}P, nodig ${x.pNeed}P.`,`Doesn't fit: room for ${x.pMax}P, need ${x.pNeed}P.`);
+}
+function drawPack(r){
+ const W=640,Hh=360,pad=30;
+ const sc=Math.min((W-2*pad)/st.kx,(Hh-2*pad-16)/st.ky);
+ const ox=(W-st.kx*sc)/2, oy=pad;
+ const X=v=>ox+v*sc, Y=v=>oy+v*sc;
+ let h=`<rect x="${X(0)}" y="${Y(0)}" width="${st.kx*sc}" height="${st.ky*sc}" rx="6" fill="var(--panel)" stroke="var(--mute)" stroke-dasharray="6 5"/>
+ <text x="${X(st.kx/2)}" y="${Y(st.ky)+20}" text-anchor="middle" fill="var(--mute)" font-size="13">${mmN(st.kx)} mm</text>
+ <text x="${X(0)-8}" y="${Y(st.ky/2)}" text-anchor="middle" fill="var(--mute)" font-size="13" transform="rotate(-90 ${X(0)-8} ${Y(st.ky/2)})">${mmN(st.ky)} mm</text>`;
+ if(+st.kbms>0){const bx=st.kx-st.kedge-st.kbms;h+=`<rect x="${X(bx)}" y="${Y(st.kedge)}" width="${st.kbms*sc}" height="${(st.ky-2*st.kedge)*sc}" rx="4" fill="var(--ink)" opacity=".12"/>
+  ${st.kbms*sc>16?`<text x="${X(bx+st.kbms/2)}" y="${Y(st.ky/2)}" text-anchor="middle" fill="var(--ink)" font-size="12" transform="rotate(-90 ${X(bx+st.kbms/2)} ${Y(st.ky/2)})">BMS + ${tx("zekering","fuse")}</text>`:""}`}
+ if(r){
+  const c=r.c,p=+st.kplate,g=+st.kgap,e=+st.kedge;
+  const cells=[];
+  if(r.o.k==="ux"||r.o.k==="uy"){
+   for(let ln=0;ln<r.lanes;ln++){
+    const n=Math.min(r.per,r.N-ln*r.per);
+    for(let j=0;j<n;j++){
+     const idx=ln*r.per+(ln%2?(n-1-j):j);
+     if(r.o.k==="ux")cells.push({x:e+p+j*(c.t+g),y:e+ln*(c.l+ROWGAP),w:c.t,hh:c.l,idx,v:1});
+     else cells.push({x:e+ln*(c.l+ROWGAP),y:e+p+j*(c.t+g),w:c.l,hh:c.t,idx,v:0});
+    }
+    if(r.o.k==="ux"){const rl=n*c.t+(n-1)*g;h+=`<rect x="${X(e)}" y="${Y(e+ln*(c.l+ROWGAP))}" width="${p*sc}" height="${c.l*sc}" fill="var(--mute)"/><rect x="${X(e+p+rl)}" y="${Y(e+ln*(c.l+ROWGAP))}" width="${p*sc}" height="${c.l*sc}" fill="var(--mute)"/>`}
+    else{const rl=n*c.t+(n-1)*g;h+=`<rect x="${X(e+ln*(c.l+ROWGAP))}" y="${Y(e)}" width="${c.l*sc}" height="${p*sc}" fill="var(--mute)"/><rect x="${X(e+ln*(c.l+ROWGAP))}" y="${Y(e+p+rl)}" width="${c.l*sc}" height="${p*sc}" fill="var(--mute)"/>`}
+   }
+  }else{
+   const fu=c.h+(+st.ktop), nx=Math.min(r.lanes,r.o.gx);
+   for(let k=0;k<r.lanes;k++){const ix=k%nx,iy=Math.floor(k/nx);const n=Math.min(r.per,r.N-k*r.per);
+    const fw=r.o.k==="fx"?fu:c.l, fh=r.o.k==="fx"?c.l:fu;
+    cells.push({x:e+ix*(fw+ROWGAP),y:e+iy*(fh+ROWGAP),w:fw,hh:fh,idx:k*r.per,stack:n});}
+  }
+  for(const q of cells){
+   const grp=Math.floor(q.idx/r.P), odd=grp%2;
+   h+=`<rect x="${X(q.x)}" y="${Y(q.y)}" width="${Math.max(1,q.w*sc-1)}" height="${Math.max(1,q.hh*sc-1)}" rx="2" fill="${odd?"#b5733a":"var(--cu)"}"/>`;
+   if(q.stack){h+=`<text x="${X(q.x+q.w/2)}" y="${Y(q.y+q.hh/2)+5}" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">${q.stack} ${tx("gestapeld","stacked")}</text>`;continue}
+   const cx=X(q.x+q.w/2), cy=Y(q.y+q.hh/2), rr=Math.max(2,Math.min(q.w,q.hh)*sc*0.16);
+   const d=Math.max(q.w,q.hh)*sc*0.26;
+   const [p1,p2]=q.v?[[cx,cy-d],[cx,cy+d]]:[[cx-d,cy],[cx+d,cy]];
+   const [pos,neg]=odd?[p2,p1]:[p1,p2];
+   h+=`<circle cx="${pos[0]}" cy="${pos[1]}" r="${rr}" fill="var(--red)"/><circle cx="${neg[0]}" cy="${neg[1]}" r="${rr}" fill="#222"/>`;
+   if(Math.min(q.w,q.hh)*sc>13&&q.idx%r.P===0)h+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#fff" font-weight="800" font-size="${Math.min(13,Math.min(q.w,q.hh)*sc*0.6)}">${grp+1}</text>`;
+  }
+ }
+ $("pk-svg").innerHTML=h;
+}
+
+
+/* ===== Zonnepanelen ===== */
+// Gemiddelde dagelijkse instraling op het horizontale vlak, kWh/m² per dag, per maand (jan–dec)
+const MDAYS=[31,28.25,31,30,31,30,31,31,30,31,30,31];
+const fromMJ=a=>a.map(x=>x/3.6);                                 // MJ/m² per dag
+const fromJcm=a=>a.map((x,i)=>x/360/MDAYS[i]);                   // J/cm² per maand
+const LOCS=[
+ {id:"ams",nl:"Nederland (Amsterdam)",en:"Netherlands (Amsterdam)",d:fromMJ([3,5,9,15,20,20,20,17,11,6,3,2]),src:"https://www.unipage.net/en/city/8379268"},
+ {id:"lyo",nl:"Midden-Frankrijk (Lyon)",en:"Central France (Lyon)",d:fromJcm([11731,19456,37003,50033,59576,67718,69427,59200,43359,25928,13673,9309]),src:"https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf"},
+ {id:"mpl",nl:"Zuid-Frankrijk (Montpellier)",en:"Southern France (Montpellier)",d:fromJcm([19019,27374,44137,54632,68982,76042,78884,67333,49729,31920,20467,16428]),src:"https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_34154001.pdf"},
+ {id:"lis",nl:"Portugal, kust (Lissabon)",en:"Portugal, coast (Lisbon)",d:fromMJ([8,11,15,19,22,25,25,22,17,12,8,6]),src:"https://www.unipage.net/en/city/caparica"},
+ {id:"alj",nl:"Zuid-Portugal (Alentejo)",en:"Southern Portugal (Alentejo)",d:fromMJ([9,12,16,20,22,27,27,24,19,12,9,7]),src:"https://www.unipage.net/en/city/beja"},
+ {id:"own",nl:"Eigen waarde",en:"Own value",d:null}
+];
+const MON={nl:["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
+const MONF={nl:["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+const PR=0.75;           // verliezen: warmte, laadregelaar, kabels, vuil, gedeeltelijke schaduw
+const VOC_COLD=1.15;     // Voc-toeslag bij ongeveer −10 °C
+const VABS={12:14.4,24:28.8,48:57.6};
+const MPPT_A=[10,15,20,30,35,40,50,60,70,85,100,150,200];
+const PGAP=20;
+
+function solar(s){
+ const a=accu(s), Vn=VNOM[s.v];
+ const pk=pack(s).sel;
+ const capWh=s.zacc==="pack"&&pk&&pk.fit?pk.kwh*1000:a.capWh;
+ const loc=LOCS.find(l=>l.id===s.zloc)||LOCS[0];
+ const psh=loc.d?loc.d.slice():Array(12).fill(+s.zown||1);
+ const m=+s.zmon;
+ const recharge=capWh*(1-(+s.zsoc||0)/100)/Math.max(1,+s.zdays||1);
+ const need=a.day+recharge;
+ const perPanel=psh.map(h=>(+s.zwp||0)*h*PR);
+ const nNeed=perPanel[m]>0?Math.ceil(need/perPanel[m]-1e-9):0;
+ const fitA=Math.floor((s.zrx+PGAP)/(s.zpl+PGAP))*Math.floor((s.zry+PGAP)/(s.zpw+PGAP));
+ const fitB=Math.floor((s.zrx+PGAP)/(s.zpw+PGAP))*Math.floor((s.zry+PGAP)/(s.zpl+PGAP));
+ const fit=Math.max(0,fitA,fitB);
+ const n=fit>0?Math.min(nNeed,fit):nNeed;
+ const prod=perPanel.map(p=>p*n);
+ // strings
+ const maxS=Math.floor(s.zmv/(s.zvoc*VOC_COLD)), minS=Math.ceil((VABS[s.v]+5)/s.zvmp-1e-9);
+ let S=0,P=0;
+ if(n>0&&maxS>=minS&&maxS>=1){
+  for(let k=Math.min(maxS,n);k>=Math.max(1,minS);k--){if(n%k===0){S=k;break}}
+  if(!S)S=Math.min(maxS,n);
+  P=Math.ceil(n/S);
+ }
+ const nUsed=S*P||n;
+ const iChg=nUsed*(+s.zwp)/Vn;
+ const mppt=MPPT_A.find(x=>x>=iChg)||0;
+ return{a,capWh,loc,psh,m,recharge,need,perPanel,nNeed,fit,n,nUsed,prod,S,P,maxS,minS,iChg,mppt,
+  vocCold:S*s.zvoc*VOC_COLD,vmpStr:S*s.zvmp,iStr:P*s.zisc,full:fit>=nNeed,pk};
+}
+
+function solarRender(){
+ const z=solar(st), set=(id,t)=>$(id).textContent=t, mon=MON[L()], monf=MONF[L()];
+ $("z-loc").innerHTML=LOCS.map(l=>`<option value="${l.id}">${l[L()]}</option>`).join("");$("z-loc").value=st.zloc;
+ $("z-mon").innerHTML=monf.map((m,i)=>`<option value="${i}">${m}</option>`).join("");$("z-mon").value=st.zmon;
+ $("z-own-f").hidden=st.zloc!=="own";
+ const pkOk=z.pk&&z.pk.fit;
+ $("z-acc").innerHTML=`<option value="calc">${tx("Uit Voltwijs","From Voltwise")} · ${nf(z.a.capWh)} Wh</option>`+(pkOk?`<option value="pack">${tx("Accu-opzet","Battery layout")} · ${nf(z.pk.kwh*1000)} Wh</option>`:"");
+ $("z-acc").value=st.zacc==="pack"&&pkOk?"pack":"calc";
+ set("z-from",tx(`Dagverbruik ${nf(z.a.day)} Wh (uit Voltwijs) plus ${nf(z.recharge)} Wh per dag om de accu terug te laden: ${nf(z.need)} Wh per dag.`,`Daily use ${nf(z.a.day)} Wh (from Voltwise) plus ${nf(z.recharge)} Wh per day to recharge the battery: ${nf(z.need)} Wh per day.`));
+ set("z-mname",monf[z.m]);
+ set("z-n",z.nNeed?z.nNeed+" "+tx(z.nNeed===1?"paneel":"panelen",z.nNeed===1?"panel":"panels"):"–");
+ set("z-wpt",z.nNeed?`${z.nNeed} × ${st.zwp} Wp = ${nf(z.nNeed*st.zwp)} Wp`:"");
+ set("z-fit",z.fit+" "+tx(z.fit===1?"paneel":"panelen",z.fit===1?"panel":"panels"));
+ set("z-fitwp",nf(z.fit*st.zwp)+" Wp · "+tx("dak","roof")+" "+nf(st.zrx)+" × "+nf(st.zry)+" mm");
+ const mx=Math.max(z.need,...z.prod,1)*1.08;
+ $("z-chart").innerHTML=z.prod.map((p,i)=>`<button type="button" class="m${p>=z.need?" ok":""}${i===z.m?" sel":""}" data-m="${i}" title="${monf[i]}: ${nf(p)} Wh"><i style="height:${p/mx*100}%"></i></button>`).join("")+`<div class="need" style="bottom:${z.need/mx*100}%"><span>${tx("nodig","needed")} ${nf(z.need)} Wh</span></div>`;
+ $("z-mlab").innerHTML=mon.map(m=>`<span>${m}</span>`).join("");
+ set("z-chartlab",tx(`Opbrengst per dag met ${z.n} panelen`,`Daily yield with ${z.n} panels`));
+ set("z-mppt",z.mppt?`≥ ${z.mppt} A`:z.n?tx("Meerdere MPPT's","Several MPPTs"):"–");
+ set("z-str",z.S?`${z.S}S${z.P}P`:"–");
+ set("z-vocc",z.S?nf(z.vocCold,1)+" V":"–");
+ set("z-yr",`${nf(z.prod[5])} / ${nf(z.prod[11])} Wh`);
+ const ok=z.prod.map((p,i)=>p>=z.need?i:-1).filter(i=>i>=0);
+ let why="";
+ if(z.n){
+  why=tx(`In ${monf[z.m]} levert één paneel van ${st.zwp} Wp gemiddeld ${nf(z.perPanel[z.m])} Wh per dag (${nf(z.psh[z.m],1)} kWh/m² zon × ${PR*100}% rendement). Voor ${nf(z.need)} Wh heb je er ${z.nNeed} nodig.`,
+   `In ${monf[z.m]} one ${st.zwp} Wp panel yields on average ${nf(z.perPanel[z.m])} Wh per day (${nf(z.psh[z.m],1)} kWh/m² sun × ${PR*100}% efficiency). For ${nf(z.need)} Wh you need ${z.nNeed}.`);
+  why+=" "+(ok.length===12?tx("Daarmee kom je het hele jaar rond.","That covers you all year round."):ok.length?tx(`Met ${z.n} panelen is het genoeg van ${monf[ok[0]]} tot en met ${monf[ok[ok.length-1]]}.`,`With ${z.n} panels it's enough from ${monf[ok[0]]} to ${monf[ok[ok.length-1]]}.`):tx("In geen enkele maand is het genoeg.","It isn't enough in any month."));
+ }
+ set("z-why",why);
+ const w=[];
+ if(!z.full&&z.nNeed)w.push(tx(`Er passen maar ${z.fit} panelen op je dak, je hebt er ${z.nNeed} nodig. Kies sterkere panelen, laad bij met de dynamo (DC-DC-lader) of walstroom, of kies een zonnigere ontwerpmaand.`,`Only ${z.fit} panels fit on your roof; you need ${z.nNeed}. Choose stronger panels, top up from the alternator (DC-DC charger) or shore power, or pick a sunnier design month.`));
+ if(z.n&&z.maxS<z.minS)w.push(tx(`Met deze panelen en een MPPT van ${st.zmv} V lukt geen geldige serieschakeling. Kies een MPPT met hogere ingangsspanning.`,`With these panels and a ${st.zmv} V MPPT no valid series string is possible. Choose an MPPT with a higher input voltage.`));
+ if(z.S&&z.nUsed>z.n)w.push(tx(`Voor een gelijke ${z.S}S${z.P}P-indeling heb je ${z.nUsed} panelen nodig; met ${z.n} kun je een andere indeling kiezen.`,`An even ${z.S}S${z.P}P layout needs ${z.nUsed} panels; with ${z.n} choose another layout.`));
+ if(z.P>=3)w.push(tx("Bij 3 of meer parallelle strings: zekering per string, volgens de maximale serieszekering op het typeplaatje.","With 3 or more parallel strings: a fuse per string, per the maximum series fuse rating on the rating plate."));
+ if(z.S)w.push(tx(`Controleer de Voc bij kou (${nf(z.vocCold,1)} V) tegen de maximale PV-spanning van je MPPT.`,`Check the cold Voc (${nf(z.vocCold,1)} V) against your MPPT's maximum PV voltage.`));
+ set("z-warn",w.join(" "));
+ $("z-go").textContent=tx("Naar het kabelschema →","To the cable schedule →");
+}
+
+/* ===== Kabelschema ===== */
+const SCH=[
+ {k:"bat",nl:"Accu → hoofdzekering → verdeler",en:"Battery → main fuse → busbar",len:1,drop:"1"},
+ {k:"inv",nl:"Verdeler → omvormer",en:"Busbar → inverter",len:1.5,drop:"1"},
+ {k:"mppt",nl:"MPPT → verdeler",en:"MPPT → busbar",len:1.5,drop:"1"},
+ {k:"pv",nl:"Zonnepanelen → MPPT",en:"Solar panels → MPPT",len:6,drop:"2"},
+ {k:"dc",nl:"Verdeler → zekeringkast DC",en:"Busbar → DC fuse box",len:2,drop:"2"},
+ {k:"b2b",nl:"Startaccu → DC-DC-lader",en:"Starter battery → DC-DC charger",len:5,drop:"2",def:30},
+ {k:"chg",nl:"Walstroomlader → verdeler",en:"Shore charger → busbar",len:1.5,drop:"1",def:30},
+ {k:"shore",nl:"Walstroominlaat → 230 V-verdeler",en:"Shore inlet → 230 V distribution",len:3,drop:"3",ac:1,def:16},
+ {k:"invac",nl:"Omvormer → 230 V-groep",en:"Inverter → 230 V circuit",len:3,drop:"3",ac:1}
+];
+function schedule(s){
+ const a=accu(s), z=solar(s), Vn=VNOM[s.v], pk=pack(s).sel;
+ const dcW=(s.rows||[]).filter(r=>!+r.ac).reduce((t,r)=>t+(+r.w||0)*(+r.q||0),0);
+ const auto={
+  inv:a.inv?a.inv/(+s.v*INV_EFF):0,
+  mppt:z.mppt||0,
+  pv:z.S?z.iStr:0,
+  dc:dcW/Vn,
+  b2b:30,chg:30,shore:16,
+  invac:a.inv?a.inv/VAC:0
+ };
+ auto.bat=Math.max(+s.ki||0,auto.inv+auto.dc);
+ return SCH.map(r=>{
+  const ov=s.so&&s.so[r.k]!=null&&s.so[r.k]!==""?+s.so[r.k]:null;
+  const I=ov!=null?ov:auto[r.k];
+  const len=s.sl&&s.sl[r.k]!=null?+s.sl[r.k]:r.len, drop=s.sd&&s.sd[r.k]?s.sd[r.k]:r.drop;
+  const V=r.ac?VAC:r.k==="pv"?(z.vmpStr||0):+s.v;
+  const c=I>0&&V>0?calc({v:V,ac:!!r.ac,cos:1,mode:"a",val:I,len,drop,ins:s.ins,meth:s.meth,amb:s.amb,grp:s.grp,marg:s.marg}):null;
+  return{...r,I,auto:auto[r.k],ov,len,drop,V,c,pv:r.k==="pv",pvFuse:r.k==="pv"&&z.P>=3};
+ });
+}
+function schemaRender(){
+ const rows=schedule(st);
+ const head=[tx("Circuit","Circuit"),tx("Stroom (A)","Current (A)"),tx("Lengte (m)","Length (m)"),tx("Max. val","Max. drop"),tx("Kabel","Cable"),tx("Zekering","Fuse"),tx("Spanningsval","Voltage drop")];
+ $("s-tab").innerHTML=`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`+rows.map(r=>{
+  const c=r.c, mmT=!c?"–":c.over?"> 150 mm²":mm(c.size);
+  const fz=!c?"–":r.pv?(r.pvFuse?tx("per string","per string"):tx("niet nodig","not needed")):(c.fuse?c.fuse+" A":"> 500 A");
+  const vd=!c||c.over?"–":`${nf(c.vd,2)} V (${nf(c.vdPct,1)}%)`;
+  return `<tr data-k="${r.k}"><td data-l="${head[0]}"><b>${r[L()]}</b><span class="sub">${r.ac?"230 V AC":r.pv&&r.V?nf(r.V,1)+" V":st.v+" V"}</span></td>
+  <td data-l="${head[1]}"><input data-f="so" type="number" min="0" step="any" inputmode="decimal" value="${r.ov!=null?r.ov:""}" placeholder="${nf(r.auto,1)}" aria-label="${head[1]}"></td>
+  <td data-l="${head[2]}"><input data-f="sl" type="number" min="0" step="any" inputmode="decimal" value="${r.len}" aria-label="${head[2]}"></td>
+  <td data-l="${head[3]}"><select data-f="sd" aria-label="${head[3]}">${["1","2","3"].map(d=>`<option${d===String(r.drop)?" selected":""}>${d}</option>`).join("")}</select> %</td>
+  <td data-l="${head[4]}" class="r">${mmT}</td><td data-l="${head[5]}">${fz}</td><td data-l="${head[6]}">${vd}</td></tr>`}).join("")+"</tbody>";
+ $("s-tab").dataset.txt=rows.map(r=>`${r[L()]}: ${nf(r.I,1)} A, ${nf(r.len,1)} m → ${!r.c?"–":r.c.over?"> 150 mm²":mm(r.c.size)}, ${tx("zekering","fuse")} ${!r.c?"–":r.pv?(r.pvFuse?tx("per string","per string"):"–"):r.c.fuse+" A"}`).join("\n");
+ const z=solar(st);
+ set2("s-warn",tx(`Zonnepanelen: ${z.S?`${z.S}S${z.P}P, ${nf(z.vmpStr,1)} V`:"geen indeling"} · Laadregelaar ≥ ${z.mppt||"–"} A. Gebruik voor de PV-kabel UV-bestendige solarkabel. Zekeringen zo dicht mogelijk bij de accu of verdeler.`,`Solar: ${z.S?`${z.S}S${z.P}P, ${nf(z.vmpStr,1)} V`:"no layout"} · Charge controller ≥ ${z.mppt||"–"} A. Use UV-resistant solar cable for the PV run. Fuses as close as possible to the battery or busbar.`));
+}
+const set2=(id,t)=>$(id).textContent=t;
+
+/* ===== Tabs ===== */
+const TABS=["accu","zon","opzet","kabel","schema"];
+function showTab(t,scroll){
+ st.tab=t;save();
+ TABS.forEach(x=>{$("p-"+x).hidden=x!==t;$("t-"+x).setAttribute("aria-selected",String(x===t))});
+ if(scroll){const el=document.querySelector(".tabs");if(el.getBoundingClientRect().top<0||el.getBoundingClientRect().top>innerHeight*0.6)el.scrollIntoView({block:"start"})}
+}
+function route(scroll){const h=location.hash.slice(1);if(TABS.includes(h))showTab(h,scroll);else if(h==="calc")showTab("kabel",scroll)}
+
+function all(){syncForm();render();cmp();
+ seg("a-volt","v");seg("k-volt","v");
+ ["days","dod"].forEach(k=>$("a-"+k).value=st[k]);
+ ["kx","ky","kz","kah","ki","kbms","ktop","kplate","kgap","kedge"].forEach(k=>$("k-"+k.slice(1)).value=st[k]);
+ $("k-side").checked=!!st.kside;
+ ["soc","days","wp","pl","pw","voc","vmp","isc","rx","ry","mv","own"].forEach(k=>$("z-"+k).value=st["z"+k]);
+ accuRows();accuRender();packRender();solarRender();schemaRender();save()}
+
+$("volt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.v==="ac"){if(!st.ac){st.ac=true;if(st.mode==="inv"){st.mode="w";st.val=2000}st.drop="3"}}else{if(st.ac)st.drop="2";st.ac=false;st.v=b.dataset.v}all()});
+[["mode","mode"],["drop","drop"]].forEach(([id,key])=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;
+ if(key==="mode"){st.val=b.dataset.v==="a"?30:b.dataset.v==="w"?60:2000}all()}));
+["val","len"].forEach(id=>$(id).addEventListener("input",e=>{st[id]=e.target.value;render();save()}));
+["ins","meth","amb","grp","marg"].forEach(id=>$(id).addEventListener("change",e=>{st[id]=["amb","grp"].includes(id)?+e.target.value:e.target.value;all()}));
+$("cos").addEventListener("input",e=>{const v=+e.target.value;if(!(v>0&&v<=1))return;st.cos=v;render();save()});
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;Object.assign(st,PRESETS[+b.dataset.i].s);st.ac=false;st.drop=String(st.drop);all()});
+$("form").addEventListener("submit",e=>e.preventDefault());
+$("l-nl").addEventListener("click",()=>{st.lang="nl";all()});
+$("l-en").addEventListener("click",()=>{st.lang="en";all()});
+$("r-list").addEventListener("click",e=>{if(e.target.closest("[data-shop]"))e.preventDefault()});
+$("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText("WattsPlan · Kabelkompas\n"+$("r-list").dataset.txt);b.textContent=tx("Gekopieerd","Copied")}catch(err){b.textContent=tx("Kopiëren lukt niet","Copy failed")}});
+
+
+if(!Array.isArray(st.rows))st.rows=DEF_ROWS.map(r=>({...r}));
+$("a-volt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.v=b.dataset.v;all()}});
+$("k-volt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.v=b.dataset.v;all()}});
+$("a-rows").addEventListener("input",e=>{const el=e.target,row=el.closest(".ar");if(!row||!el.dataset.k)return;st.rows[+row.dataset.i][el.dataset.k]=el.value;accuRender();solarRender();schemaRender();save()});
+$("a-rows").addEventListener("click",e=>{if(!e.target.closest("[data-del]"))return;st.rows.splice(+e.target.closest(".ar").dataset.i,1);accuRows();accuRender();solarRender();schemaRender();save()});
+$("a-add").addEventListener("click",()=>{const v=$("a-lib").value;if(v==="")return;const d=v==="x"?{nl:"Nieuw apparaat",en:"New device",w:20,h:1,ac:0}:LIB[+v];st.rows.push({n:d[L()],w:d.w,h:d.h,q:d.q||1,ac:d.ac});accuRows();accuRender();solarRender();schemaRender();save()});
+["days","dod"].forEach(k=>$("a-"+k).addEventListener("input",e=>{st[k]=+e.target.value;accuRender();solarRender();schemaRender();save()}));
+$("a-go").addEventListener("click",()=>{const a=accu(st);st.kah=a.target;st.ki=Math.ceil(a.peak);location.hash="opzet";all()});
+["kx","ky","kz","kah","ki","kbms","ktop","kplate","kgap","kedge"].forEach(k=>$("k-"+k.slice(1)).addEventListener("input",e=>{const v=+e.target.value;if(e.target.value===""||isNaN(v))return;st[k]=v;packRender();solarRender();schemaRender();save()}));
+$("k-side").addEventListener("change",e=>{st.kside=e.target.checked;packRender();save()});
+$("k-cell").addEventListener("change",e=>{st.kcell=e.target.value;packRender();save()});
+$("k-alt").addEventListener("click",e=>{const b=e.target.closest("[data-cell]");if(b){st.kcell=b.dataset.cell;packRender();save()}});
+$("k-go").addEventListener("click",()=>{const R=pack(st);st.mode="a";st.val=+st.ki||Math.round(R.sel.imax);st.len=1;location.hash="kabel";all()});
+["soc","days","wp","pl","pw","voc","vmp","isc","rx","ry","mv","own"].forEach(k=>$("z-"+k).addEventListener("input",e=>{const v=+e.target.value;if(e.target.value===""||isNaN(v))return;st["z"+k]=v;solarRender();schemaRender();save()}));
+["loc","mon","acc"].forEach(k=>$("z-"+k).addEventListener("change",e=>{st["z"+k]=k==="mon"?+e.target.value:e.target.value;solarRender();schemaRender();save()}));
+$("z-chart").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){st.zmon=+b.dataset.m;solarRender();schemaRender();save()}});
+$("z-go").addEventListener("click",()=>{location.hash="schema"});
+$("s-tab").addEventListener("change",e=>{const el=e.target,tr=el.closest("tr[data-k]");if(!tr||!el.dataset.f)return;const f=el.dataset.f,k=tr.dataset.k;st[f]={...(st[f]||{})};st[f][k]=f==="sd"?el.value:(el.value===""?null:+el.value);schemaRender();save()});
+$("s-copy").addEventListener("click",async()=>{const b=$("s-copy");try{await navigator.clipboard.writeText("WattsPlan – "+tx("kabelschema","cable schedule")+" ("+st.v+" V)\n"+$("s-tab").dataset.txt);b.textContent=tx("Gekopieerd","Copied")}catch(err){b.textContent=tx("Kopiëren lukt niet","Copy failed")}});
+addEventListener("hashchange",()=>route(true));
+all();
+if(TABS.includes(location.hash.slice(1))||location.hash==="#calc")route(false);else showTab(TABS.includes(st.tab)?st.tab:"accu",false);
+window.__calc=calc;window.__accu=accu;window.__pack=pack;window.__solar=solar;window.__sched=schedule;window.__st=()=>st;
+}
+</script>
+</body>
+</html>
