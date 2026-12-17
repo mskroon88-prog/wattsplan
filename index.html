@@ -341,9 +341,10 @@ select{width:100%;border:1px solid var(--line);border-radius:10px;background:var
      </div>
      <p class="why" id="r2-why"></p>
      <div>
-      <h3 style="margin-bottom:6px"><span class="nl">Standaardmaten in jouw ruimte</span><span class="en">Standard sizes in your space</span></h3>
+      <h3 style="margin-bottom:6px"><span class="nl">Welke accumaat past in jouw ruimte?</span><span class="en">Which battery size fits your space?</span></h3>
+      <p class="hint" style="margin:0 0 10px"><span class="nl">Accu's worden in vaste standaardmaten gemaakt. Zoek een maat met een ✓ en kies daarin een LiFePO4-accu met minstens de capaciteit hierboven. Past er geen één met genoeg capaciteit, neem er dan twee naast elkaar, of kijk bij losse cellen.</span><span class="en">Batteries are made in fixed standard sizes. Find a size with a ✓ and choose a LiFePO4 battery in it with at least the capacity above. If no single one has enough capacity, use two side by side, or look at loose cells.</span></p>
       <div class="scroll"><table class="alt" id="r2-tab"></table></div>
-      <p class="small"><span class="nl">Buitenmaten van de standaardbehuizingen (EN 50342-2 en BCI). Veel LiFePO4-accu's gebruiken dezelfde maten, maar de capaciteit per maat verschilt per merk: controleer de datasheet. We houden 30 mm ruimte boven de accu aan voor de aansluitingen.</span><span class="en">Outer dimensions of the standard cases (EN 50342-2 and BCI). Many LiFePO4 batteries use the same sizes, but capacity per size differs by brand: check the datasheet. We keep 30 mm above the battery for the connections.</span></p>
+      <p class="small"><span class="nl">Maximale buitenmaten volgens de normen EN 50342-2 (Europa) en BCI (Amerika). Hoeveel Ah er in een maat zit, verschilt per merk: controleer de datasheet. De 30 mm boven de accu is ruimte voor de kabels en aansluitingen.</span><span class="en">Maximum outer dimensions per the EN 50342-2 (Europe) and BCI (America) standards. How many Ah fit in a size differs by brand: check the datasheet. The 30 mm above the battery is room for cables and connections.</span></p>
      </div>
      <p class="warn" id="r2-warn"></p>
     </div>
@@ -395,11 +396,18 @@ select{width:100%;border:1px solid var(--line);border-radius:10px;background:var
    <div class="card">
     <h3><span class="nl">Waar en wanneer reis je?</span><span class="en">Where and when do you travel?</span></h3>
     <div class="row2">
-     <div class="f"><label for="z-loc"><span class="nl">Gebied</span><span class="en">Region</span></label><select id="z-loc"></select></div>
-     <div class="f"><label for="z-mon"><span class="nl">Ontwerpmaand</span><span class="en">Design month</span></label><select id="z-mon"></select></div>
+     <div class="f"><label for="z-loc"><span class="nl">Waar</span><span class="en">Where</span></label><select id="z-loc"></select></div>
+     <div class="f"><span class="lb"><span class="nl">Wanneer reis je?</span><span class="en">When do you travel?</span></span><div class="per"><select id="z-mfrom" aria-label="van"></select><span class="nl">t/m</span><span class="en">to</span><select id="z-mto" aria-label="tot en met"></select></div></div>
     </div>
+    <div id="z-srch-f" class="srch">
+     <div class="sq"><input id="z-q" type="search" autocomplete="off"><button type="button" class="btn" id="z-qgo"><span class="nl">Zoek</span><span class="en">Search</span></button></div>
+     <button type="button" class="lnk" id="z-geo"><span class="nl">📍 Gebruik mijn locatie</span><span class="en">📍 Use my location</span></button>
+     <div id="z-res" class="sres"></div>
+    </div>
+    <p class="hint" id="z-place" style="margin:-8px 0 14px"></p>
     <div class="f" id="z-own-f"><label for="z-own"><span class="nl">Eigen zonuren per dag</span><span class="en">Own sun hours per day</span></label><div class="in"><input id="z-own" type="number" min="0.2" step="0.1" inputmode="decimal"><span>kWh/m²</span></div></div>
-    <p class="hint" style="margin:-6px 0 14px"><span class="nl">Kies de minst zonnige maand waarin je nog op zonnepanelen wilt rekenen. We rekenen met platte panelen, zoals op een camper- of bootdak. Staan ze schuin op het zuiden (tuinhuis, strandhuis), dan is de opbrengst buiten de zomer hoger.</span><span class="en">Pick the least sunny month in which you still want to rely on solar. We assume flat panels, as on a van or boat roof. Tilted towards the south (garden house, beach hut), yield outside summer is higher.</span></p>
+    <p class="hint" style="margin:-6px 0 14px" id="z-mhint"></p>
+    <p class="hint" style="margin:-6px 0 14px"><span class="nl">We rekenen met platte panelen, zoals op een camper- of bootdak. Staan ze schuin op het zuiden (tuinhuis, strandhuis), dan is de opbrengst buiten de zomer hoger.</span><span class="en">We assume flat panels, as on a van or boat roof. Tilted towards the south (garden house, beach hut), yield outside summer is higher.</span></p>
 
     <h3><span class="nl">Laden met de dynamo</span><span class="en">Charging from the alternator</span></h3>
     <div class="row3">
@@ -475,6 +483,12 @@ select{width:100%;border:1px solid var(--line);border-radius:10px;background:var
   </div>
   <style>
   #dg svg{display:block;width:100%;min-width:720px;height:auto;border:1px solid var(--line);border-radius:12px}
+  #r2-tab tr.grp th{padding-top:16px;text-align:left;font-weight:800}#r2-tab tr.grp th span{display:block;font-weight:400;font-size:.88em;color:var(--mute)}#r2-tab tr.ok td:last-child{color:var(--ink);font-weight:700}#r2-tab tr.no td{color:var(--mute)}
+  .per{display:flex;align-items:center;gap:8px}.per select{flex:1;min-width:0}
+  .srch{margin:-4px 0 16px}.srch .sq{display:flex;gap:8px}.srch .sq input{flex:1;min-width:0}
+  .lnk{background:none;border:0;padding:8px 0 0;color:var(--red);font:inherit;font-weight:700;cursor:pointer}
+  .sres{display:grid;gap:6px;margin-top:8px}.sres button{text-align:left;background:var(--panel,transparent);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink);cursor:pointer}.sres button:hover{border-color:var(--ink)}.sres button span{color:var(--mute)}
+  .months .m.out{opacity:.35}
   .don{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.don p{margin:0;flex:1 1 320px}.don .btn{text-decoration:none;display:inline-flex;align-items:center}
   .dg-b{display:flex;gap:8px;flex-wrap:wrap}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
   #prt{display:none}@media print{html.pr body>*:not(#prt){display:none!important}html.pr #prt{display:block}html.pr #prt svg{width:100%;height:auto}@page{size:A4 landscape;margin:10mm}}
@@ -547,7 +561,7 @@ select{width:100%;border:1px solid var(--line);border-radius:10px;background:var
   <div class="cols" style="margin-top:28px">
    <div>
     <h3><span class="nl">Laden: zon en dynamo samen, de minst zonnige maand bepaalt</span><span class="en">Charging: solar and alternator together, the least sunny month decides</span></h3>
-    <p class="mute"><span class="nl">Je dagverbruik moet elke dag weer binnenkomen. Eerst trekken we af wat de DC-DC-lader gemiddeld levert: laadstroom × accuspanning × uren rijden × rijdagen per week ÷ 7. De rest moeten de panelen leveren. 1 Wp levert per dag: instraling op het platte dak (kWh/m²) × 0,75. De gemiddelde instraling per maand komt uit meetreeksen van Météo-France en klimaattabellen, en daar zitten bewolkte dagen al in. Wil je na een reeks slechte dagen ook snel weer vol zijn, dan kun je dat apart aanzetten. De laadregelaar rekenen we als totaal Wp ÷ accuspanning, de serieschakeling zo dat de Voc bij −10 °C (Voc × 1,15) onder het maximum van de regelaar blijft.</span><span class="en">Your daily use has to come back in every day. First we subtract what the DC-DC charger supplies on average: charge current × battery voltage × hours driven × driving days per week ÷ 7. The panels supply the rest. 1 Wp yields per day: irradiation on a flat roof (kWh/m²) × 0.75. Monthly average irradiation comes from Météo-France measurements and climate tables, and already includes cloudy days. If you also want to refill quickly after a run of bad days, you can switch that on separately. The charge controller is sized as total Wp ÷ battery voltage, the series string so the Voc at −10 °C (Voc × 1.15) stays below the controller maximum.</span></p>
+    <p class="mute"><span class="nl">Je dagverbruik moet elke dag weer binnenkomen. Eerst trekken we af wat de DC-DC-lader gemiddeld levert: laadstroom × accuspanning × uren rijden × rijdagen per week ÷ 7. De rest moeten de panelen leveren. 1 Wp levert per dag: instraling op het platte dak (kWh/m²) × 0,75. De gemiddelde instraling per maand komt uit meetreeksen van Météo-France en klimaattabellen, of voor een gezochte plek uit NASA POWER (satellietgegevens, gemiddelde over twintig jaar). Daar zitten bewolkte dagen al in. We rekenen met de minst zonnige maand binnen je reisperiode. Wil je na een reeks slechte dagen ook snel weer vol zijn, dan kun je dat apart aanzetten. De laadregelaar rekenen we als totaal Wp ÷ accuspanning, de serieschakeling zo dat de Voc bij −10 °C (Voc × 1,15) onder het maximum van de regelaar blijft.</span><span class="en">Your daily use has to come back in every day. First we subtract what the DC-DC charger supplies on average: charge current × battery voltage × hours driven × driving days per week ÷ 7. The panels supply the rest. 1 Wp yields per day: irradiation on a flat roof (kWh/m²) × 0.75. Monthly average irradiation comes from Météo-France measurements and climate tables, or for a searched place from NASA POWER (satellite data, twenty-year average). These already include cloudy days. We use the least sunny month within your travel period. If you also want to refill quickly after a run of bad days, you can switch that on separately. The charge controller is sized as total Wp ÷ battery voltage, the series string so the Voc at −10 °C (Voc × 1.15) stays below the controller maximum.</span></p>
    </div>
    <div>
     <h3><span class="nl">Kabelschema: elke kabel dezelfde drie controles</span><span class="en">Cable schedule: every cable the same three checks</span></h3>
@@ -604,6 +618,7 @@ footer td,footer th{padding:4px 12px 4px 0;text-align:left;white-space:nowrap}
  <div class="wrap don" hidden style="border:0;margin:0 auto 8px;padding-top:0"><p><span class="nl">WattsPlan is gratis en zonder reclame.</span><span class="en">WattsPlan is free and ad-free.</span></p><a class="btn don-a" target="_blank" rel="noopener"><span class="nl">☕ Steun WattsPlan</span><span class="en">☕ Support WattsPlan</span></a></div>
  <div class="wrap">
   <p><b>WattsPlan</b> · <span class="nl">Rekenhulp, geen installatieontwerp. Volg altijd de handleiding van de fabrikant en de geldende normen, en laat je installatie controleren door een vakkundig persoon.</span><span class="en">A calculation aid, not an installation design. Always follow the manufacturer's manual and applicable standards, and have your installation checked by a qualified person.</span></p>
+  <p><span class="nl">Gemaakt door</span><span class="en">Made by</span> <a href="https://yourbuild.studio" target="_blank" rel="noopener">yourbuild.studio</a> · <a href="https://www.instagram.com/yourbuild.studio/" target="_blank" rel="noopener">Instagram</a></p>
   <p><a href="/privacy.html"><span class="nl">Privacy</span><span class="en">Privacy</span></a> · © 2026 WattsPlan</p>
   <details><summary><span class="nl">Aannames achter de berekening</span><span class="en">Assumptions behind the calculation</span></summary>
    <p><span class="nl">Scope: koperen kabel, 12/24/48 V DC en 230 V AC enkelfase; geen 400 V/3-fase. Stroom: DC-apparaat I = P ÷ U, omvormer I = P ÷ (U × 0,9) tenzij de fabrikant een ander rendement opgeeft, 230 V I = P ÷ (U × cos φ). Spanningsval met ρ = 0,0225 Ω·mm²/m (1,25 × 0,0175, koper bij bedrijfstemperatuur) en bij AC X = 0,08 mΩ/m. Beveiliging: Ib ≤ In ≤ Iz, met instelbare marge op Ib. Belastbaarheid Iz: IEC 60364-5-52, koper, twee belaste aders, 30 °C; methode B1 en C uit tabel B.52.2 (PVC) en B.52.3 (XLPE), methode E uit B.52.10 en B.52.12. Correctie voor omgevingstemperatuur volgens tabel B.52.14 en voor bundeling volgens tabel B.52.17. Deze referentiewaarden gelden voor de genoemde installatiemethoden; voor fijndradige camperkabel, slechte ventilatie of kabel in isolatiemateriaal gaat de datasheet van de fabrikant voor. Controleer ook I2 ≤ 1,45 × Iz (IEC 60364-4-43) en het onderbrekingsvermogen van DC-zekeringen.</span><span class="en">Scope: copper cable, 12/24/48 V DC and 230 V single-phase AC; no 400 V/3-phase. Current: DC load I = P ÷ U, inverter I = P ÷ (U × 0.9) unless the manufacturer states another efficiency, 230 V I = P ÷ (U × cos φ). Voltage drop with ρ = 0.0225 Ω·mm²/m (1.25 × 0.0175, copper at operating temperature) and for AC X = 0.08 mΩ/m. Protection: Ib ≤ In ≤ Iz, with an adjustable margin on Ib. Current capacity Iz: IEC 60364-5-52, copper, two loaded conductors, 30 °C; methods B1 and C from table B.52.2 (PVC) and B.52.3 (XLPE), method E from B.52.10 and B.52.12. Ambient temperature correction per table B.52.14 and bunching per table B.52.17. These reference values apply to the stated installation methods; for fine-stranded van cable, poor ventilation or cable in thermal insulation the manufacturer's datasheet takes precedence. Also check I2 ≤ 1.45 × Iz (IEC 60364-4-43) and the breaking capacity of DC fuses.</span></p>
@@ -671,7 +686,7 @@ function calc(s){
 }
 
 const $=id=>document.getElementById(id);
-const DEF={v:"12",ac:false,cos:1,mode:"inv",val:2000,len:1.5,drop:"2",ins:"xlpe",meth:"C",amb:40,grp:1,marg:"1.25",ambv:2,oca:"50",ociz:"",lang:"nl",tab:"accu",rows:null,zloc:"ams",zmon:3,zown:3,zacc:"calc",zdc:30,zdh:1,zdd:3,zrec:0,zwp:200,zpl:1480,zpw:680,zvoc:24.3,zvmp:20.2,zisc:11.2,zrx:2400,zry:1500,zmv:100,so:{},sl:{},sd:{},days:1,dod:90,ih:3,isb:10,kx:500,ky:300,kz:260,kah:200,ki:150,kcell:"auto",kside:false,kmode:"ready",kbms:80,ktop:40,kplate:15,kgap:1,kedge:10};
+const DEF={v:"12",ac:false,cos:1,mode:"inv",val:2000,len:1.5,drop:"2",ins:"xlpe",meth:"C",amb:40,grp:1,marg:"1.25",ambv:2,oca:"50",ociz:"",lang:"nl",tab:"accu",rows:null,zloc:"ams",zmon:3,zfrom:3,zto:8,zplace:null,zown:3,zacc:"calc",zdc:30,zdh:1,zdd:3,zrec:0,zwp:200,zpl:1480,zpw:680,zvoc:24.3,zvmp:20.2,zisc:11.2,zrx:2400,zry:1500,zmv:100,so:{},sl:{},sd:{},days:1,dod:90,ih:3,isb:10,kx:500,ky:300,kz:260,kah:200,ki:150,kcell:"auto",kside:false,kmode:"ready",kbms:80,ktop:40,kplate:15,kgap:1,kedge:10};
 let st={...DEF};
 try{const x=JSON.parse(localStorage.getItem("kk1")||"null");if(x){st={...DEF,...x};
  if(st.ins!=="pvc"&&st.ins!=="xlpe")st.ins=st.ins==="105"?"xlpe":"pvc";
@@ -679,9 +694,11 @@ try{const x=JSON.parse(localStorage.getItem("kk1")||"null");if(x){st={...DEF,...
  if(st.lay){if(!x.meth)st.meth=st.lay==="air"?"E":st.lay==="bun"?"B1":"C";if(st.lay==="hot"&&!x.amb)st.amb=50;delete st.lay}}}catch(e){}
 {const E=(k,ok)=>{if(!ok.includes(String(st[k])))st[k]=DEF[k]},N=k=>{if(!(+st[k]>=0)||st[k]===""||st[k]===null)st[k]=DEF[k]};
  E("v",["12","24","48"]);E("mode",["inv","w","a"]);E("drop",["1","2","3","5"]);E("ins",["pvc","xlpe"]);E("meth",["B1","C","E"]);E("marg",["1","1.25"]);E("lang",["nl","en"]);
- E("kmode",["ready","cells"]);E("zloc",["ams","lyo","mpl","lis","alj","own"]);E("zacc",["calc","pack"]);
- ["val","len","cos","amb","grp","days","dod","ih","isb","zmon","zown","zdc","zdh","zdd","zrec","zwp","zpl","zpw","zvoc","zvmp","zisc","zrx","zry","zmv","kx","ky","kz","kah","ki","kbms","ktop","kplate","kgap","kedge"].forEach(N);
- if(+st.zmon>11)st.zmon=DEF.zmon;st.ac=!!st.ac;st.kside=!!st.kside;
+ E("kmode",["ready","cells"]);E("zloc",["ams","lyo","mpl","lis","alj","srch","own"]);E("zacc",["calc","pack"]);
+ ["val","len","cos","amb","grp","days","dod","ih","isb","zmon","zfrom","zto","zown","zdc","zdh","zdd","zrec","zwp","zpl","zpw","zvoc","zvmp","zisc","zrx","zry","zmv","kx","ky","kz","kah","ki","kbms","ktop","kplate","kgap","kedge"].forEach(N);
+ if(+st.zmon>11)st.zmon=DEF.zmon;if(+st.zfrom>11)st.zfrom=0;if(+st.zto>11)st.zto=11;
+ {const P=st.zplace;if(!(P&&typeof P==="object"&&typeof P.name==="string"&&isFinite(P.lat)&&isFinite(P.lon)&&Array.isArray(P.d)&&P.d.length===12&&P.d.every(v=>+v>=0&&+v<15))){st.zplace=null}else{P.name=P.name.slice(0,80);P.d=P.d.map(Number)}}
+ if(st.zloc==="srch"&&!st.zplace)st.zloc=DEF.zloc;st.ac=!!st.ac;st.kside=!!st.kside;
  ["so","sl","sd"].forEach(k=>{if(!st[k]||typeof st[k]!=="object")st[k]={}});
  if(Array.isArray(st.rows))st.rows=st.rows.filter(r=>r&&typeof r==="object");}
 const save=()=>{try{localStorage.setItem("kk1",JSON.stringify(st))}catch(e){}};
@@ -906,10 +923,14 @@ function pack(s){
 /* ===== Kant-en-klare accu's ===== */
 // Buitenmaten (mm) L × B × H. EN 50342-2 (L2–L6) en BCI (Group 24/27/31)
 const FORMATS=[
- {id:"L2 (H5)",l:242,w:175,h:190},{id:"L3 (H6)",l:278,w:175,h:190},{id:"L4 (H7)",l:315,w:175,h:190},
- {id:"L5 (H8)",l:353,w:175,h:190},{id:"L6 (H9)",l:394,w:175,h:190},
- {id:"Group 24",l:260,w:173,h:225},{id:"Group 27",l:306,w:173,h:225},{id:"Group 31",l:330,w:173,h:240}
+ {g:"lb",id:"LB2",l:242,w:175,h:175},{g:"lb",id:"LB3",l:278,w:175,h:175},{g:"lb",id:"LB4",l:315,w:175,h:175},{g:"lb",id:"LB5",l:353,w:175,h:175},
+ {g:"l",id:"L2 (H5)",l:242,w:175,h:190},{g:"l",id:"L3 (H6)",l:278,w:175,h:190},{g:"l",id:"L4 (H7)",l:315,w:175,h:190},
+ {g:"l",id:"L5 (H8)",l:353,w:175,h:190},{g:"l",id:"L6 (H9)",l:394,w:175,h:190},
+ {g:"bci",id:"Group 24",l:260,w:173,h:225},{g:"bci",id:"Group 27",l:306,w:173,h:225},{g:"bci",id:"Group 31",l:330,w:173,h:240}
 ];
+const FGROUPS={lb:["Europees, laag (17,5 cm hoog)","European, low (17.5 cm high)","Handig onder een stoel of in een lage bak.","Handy under a seat or in a low box."],
+ l:["Europees, standaard (19 cm hoog)","European, standard (19 cm high)","De gewone autoaccumaat, ook bekend als H5 t/m H9. Past onder de stoelen van veel bestelbussen.","The usual car battery size, also known as H5 to H9. Fits under the seats of many vans."],
+ bci:["Amerikaans (BCI)","American (BCI)","Veel gebruikt voor boot- en camperaccu's.","Widely used for boat and camper batteries."]};
 const STD_AH=[50,100,120,150,200,230,280,300,400,460,560,600];
 const BMS_A=[50,100,120,150,200,250,300,400];
 function ready(s){
@@ -967,7 +988,15 @@ function readyRender(){
  if(q.bms)why+=tx(` Het ingebouwde BMS moet minstens ${q.bms} A continu kunnen leveren.`,` The built-in BMS must supply at least ${q.bms} A continuously.`);
  set("r2-why",why);
  const fit=q.rows.filter(r=>r.cnt>0);
- $("r2-tab").innerHTML=`<tr><th>${tx("Maat","Size")}</th><th>L × B × H (mm)</th><th>${tx("Past","Fits")}</th></tr>`+q.rows.slice().sort((a,b)=>(b.cnt>0)-(a.cnt>0)||a.l-b.l).map(r=>`<tr class="${r.cnt?"":"no"}"><td>${r.id}</td><td>${r.l} × ${r.w} × ${r.h}</td><td>${r.cnt?(r.cnt===1?tx("1 accu","1 battery"):tx(`${r.cnt} naast elkaar`,`${r.cnt} side by side`)):r.tall?tx("te hoog","too tall"):tx("te groot","too big")}</td></tr>`).join("");
+ const clr=30, inner=`${nf(st.kx-2*st.kedge)} × ${nf(st.ky-2*st.kedge)} × ${nf(st.kz)} mm`;
+ let th=`<tr><td colspan="3" style="padding:0 0 10px;color:var(--mute)">${tx(`Jouw ruimte: ${inner} (lengte × breedte × hoogte). We houden ${clr} mm vrij boven de accu.`,`Your space: ${inner} (length × width × height). We keep ${clr} mm free above the battery.`)}</td></tr>`;
+ ["lb","l","bci"].forEach(g=>{const G=FGROUPS[g];
+  th+=`<tr class="grp"><th colspan="3">${tx(G[0],G[1])}<span>${tx(G[2],G[3])}</span></th></tr>`;
+  q.rows.filter(r=>r.g===g).forEach(r=>{
+   const why=r.cnt?(r.cnt===1?tx("Past","Fits"):tx(`Past, ${r.cnt} naast elkaar`,`Fits, ${r.cnt} side by side`)):r.tall?tx(`Te hoog (${r.h} + ${clr} mm)`,`Too tall (${r.h} + ${clr} mm)`):tx("Te lang of te breed","Too long or too wide");
+   th+=`<tr class="${r.cnt?"ok":"no"}"><td>${r.id}</td><td>${r.l} × ${r.w} × ${r.h} mm</td><td>${r.cnt?"✓ ":"✗ "}${why}</td></tr>`;});
+ });
+ $("r2-tab").innerHTML=th;
  const w=[];
  if(!fit.length)w.push(tx("Geen enkele standaardmaat past in deze ruimte. Kijk naar platte accu's (vaak voor onder een stoel) of naar losse cellen.","No standard size fits this space. Look at flat batteries (often made for under a seat) or loose cells."));
  if(st.v!=="12")w.push(tx(`Kant-en-klare ${st.v} V-accu's hebben vaak een eigen formaat (bijvoorbeeld een kast of rackmodel). De standaardmaten hieronder zijn 12 V-behuizingen.`,`Ready-made ${st.v} V batteries often have their own format (for example a cabinet or rack model). The standard sizes below are 12 V cases.`));
@@ -1012,7 +1041,7 @@ function packRender(){
  $("k-alt").innerHTML=`<tr><th>${tx("Cel","Cell")}</th><th>${tx("Opzet","Layout")}</th><th>Ah</th><th>kWh</th><th>${tx("Cellen","Cells")}</th><th>kg</th><th></th></tr>`+R.all.map(x=>x.fit
   ?`<tr class="${r&&x.c.id===r.c.id?"sel":""}"><td>EVE ${x.c.id}</td><td>${x.S}S${x.P}P</td><td>${nf(x.ah)}</td><td>${nf(x.kwh,1)}</td><td>${x.N}</td><td>${nf(x.kg,1)}</td><td><button type="button" data-cell="${x.c.id}">${tx("Bekijk","View")}</button></td></tr>`
   :`<tr class="no"><td>EVE ${x.c.id}</td><td colspan="6">${noFit(x)}</td></tr>`).join("");
- $("srcs").innerHTML=CELLS.map(c=>`<a href="${c.src}">EVE ${c.id}</a>`).join(" · ")+"<br>"+tx("Instraling","Irradiation")+": "+LOCS.filter(l=>l.src).map(l=>`<a href="${l.src}">${esc(l[L()])}</a>`).join(" · ");
+ $("srcs").innerHTML=CELLS.map(c=>`<a href="${c.src}">EVE ${c.id}</a>`).join(" · ")+"<br>"+tx("Instraling","Irradiation")+": "+LOCS.filter(l=>l.src).map(l=>`<a href="${l.src}">${esc(l[L()])}</a>`).join(" · ")+` · <a href="https://power.larc.nasa.gov/">NASA POWER</a> (${tx("gezochte plekken","searched places")}) · <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo</a> (${tx("plaatsnamen","place names")})`;
 }
 function noFit(x){
  const S=SER[st.v];
@@ -1077,8 +1106,24 @@ const LOCS=[
  {id:"mpl",nl:"Zuid-Frankrijk (Montpellier)",en:"Southern France (Montpellier)",d:fromJcm([19019,27374,44137,54632,68982,76042,78884,67333,49729,31920,20467,16428]),src:"https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_34154001.pdf"},
  {id:"lis",nl:"Portugal, kust (Lissabon)",en:"Portugal, coast (Lisbon)",d:fromMJ([8,11,15,19,22,25,25,22,17,12,8,6]),src:"https://www.unipage.net/en/city/caparica"},
  {id:"alj",nl:"Zuid-Portugal (Alentejo)",en:"Southern Portugal (Alentejo)",d:fromMJ([9,12,16,20,22,27,27,24,19,12,9,7]),src:"https://www.unipage.net/en/city/beja"},
+ {id:"srch",nl:"🔍 Andere plek zoeken…",en:"🔍 Search another place…",d:null},
  {id:"own",nl:"Eigen waarde",en:"Own value",d:null}
 ];
+/* ===== Zondata voor elke plek: Open-Meteo (plaatsnaam → coördinaten) en NASA POWER (instraling) ===== */
+const NASA="https://power.larc.nasa.gov/api/temporal/climatology/point";
+const GEO="https://geocoding-api.open-meteo.com/v1/search";
+const MK=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+async function getJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+async function nasaSun(lat,lon){
+ const j=await getJSON(`${NASA}?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=${lon.toFixed(2)}&latitude=${lat.toFixed(2)}&format=JSON`);
+ const P=j&&j.properties&&j.properties.parameter&&j.properties.parameter.ALLSKY_SFC_SW_DWN;
+ if(!P)throw new Error("nodata");
+ let d=MK.map(k=>+P[k]);
+ if(d.some(v=>!(v>=0)||v<-900))throw new Error("nodata");
+ const u=(j.parameters&&j.parameters.ALLSKY_SFC_SW_DWN&&j.parameters.ALLSKY_SFC_SW_DWN.units)||"";
+ if(/MJ/i.test(u)||Math.max(...d)>12)d=d.map(v=>v/3.6);
+ return d.map(v=>Math.round(v*100)/100);
+}
 const MON={nl:["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
 const MONF={nl:["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 const PR=0.75;           // verliezen: warmte, laadregelaar, kabels, vuil, gedeeltelijke schaduw
@@ -1087,13 +1132,15 @@ const VABS={12:14.4,24:28.8,48:57.6};
 const MPPT_A=[10,15,20,30,35,40,50,60,70,85,100,150,200];
 const PGAP=20;
 
+function travelMonths(s){const a=+s.zfrom,b=+s.zto,o=[];for(let i=a;;i=(i+1)%12){o.push(i);if(i===b||o.length>=12)break}return o}
 function solar(s){
  const a=accu(s), Vn=VNOM[s.v];
  const pk=pack(s).sel;
  const capWh=s.zacc==="pack"&&pk&&pk.fit?pk.kwh*1000:a.capWh;
  const loc=LOCS.find(l=>l.id===s.zloc)||LOCS[0];
- const psh=loc.d?loc.d.slice():Array(12).fill(Math.max(0,+s.zown||0));
- const m=+s.zmon;
+ const psh=loc.id==="srch"?(s.zplace?s.zplace.d.slice():Array(12).fill(0)):loc.d?loc.d.slice():Array(12).fill(Math.max(0,+s.zown||0));
+ const months=travelMonths(s);
+ const m=months.reduce((b,i)=>psh[i]<psh[b]?i:b,months[0]);
  const recDays=+s.zrec||0;
  const recharge=recDays>0?capWh*((+s.dod||90)/100)/recDays:0;
  const need=a.day+recharge;
@@ -1117,15 +1164,21 @@ function solar(s){
  const nUsed=S*P||n;
  const iChg=nUsed*(+s.zwp)/Vn;
  const mppt=n?MPPT_A.find(x=>x>=iChg)||0:0;
- return{a,capWh,loc,psh,m,recDays,recharge,need,dcdc,solarNeed,wpNeed,perPanel,nNeed,fit,n,nUsed,prod,S,P,maxS,minS,iChg,mppt,
+ return{a,capWh,loc,psh,m,months,recDays,recharge,need,dcdc,solarNeed,wpNeed,perPanel,nNeed,fit,n,nUsed,prod,S,P,maxS,minS,iChg,mppt,
   vocCold:S*s.zvoc*VOC_COLD,vmpStr:S*s.zvmp,iStr:P*s.zisc,full:fit>=nNeed,pk};
 }
 
 function solarRender(){
  const z=solar(st), set=(id,t)=>$(id).textContent=t, mon=MON[L()], monf=MONF[L()];
  $("z-loc").innerHTML=LOCS.map(l=>`<option value="${l.id}">${l[L()]}</option>`).join("");$("z-loc").value=st.zloc;
- $("z-mon").innerHTML=monf.map((m,i)=>`<option value="${i}">${m}</option>`).join("");$("z-mon").value=st.zmon;
+ ["from","to"].forEach(k=>{$("z-m"+k).innerHTML=MON[L()].map((m,i)=>`<option value="${i}">${m}</option>`).join("");$("z-m"+k).value=st["z"+k]});
  $("z-own-f").hidden=st.zloc!=="own";
+ $("z-srch-f").hidden=!(st.zloc==="srch"&&(!st.zplace||srchOpen));$("z-place").hidden=st.zloc!=="srch";
+ $("z-q").placeholder=tx("Plaats, bijv. Tarifa of Tromsø","Place, e.g. Tarifa or Tromsø");
+ if(st.zloc==="srch"&&st.zplace&&!placeBusy)$("z-place").textContent=tx(`Zondata voor ${st.zplace.name} (${coord(st.zplace.lat,st.zplace.lon)}): gemiddelde per maand van NASA POWER.`,`Sun data for ${st.zplace.name} (${coord(st.zplace.lat,st.zplace.lon)}): monthly average from NASA POWER.`);
+ else if(st.zloc==="srch"&&!placeBusy)$("z-place").textContent=tx("Zoek een plaats of gebruik je locatie.","Search for a place or use your location.");
+ if(st.zplace){const o=$("z-loc").querySelector('option[value="srch"]');o.textContent="📍 "+st.zplace.name;
+  const n=document.createElement("option");n.value="srchnew";n.textContent=tx("🔍 Andere plek zoeken…","🔍 Search another place…");o.after(n)}
  $("z-rec").innerHTML=[0,2,3,5,7].map(d=>`<option value="${d}">${d?tx(`${d} dagen`,`${d} days`):tx("Niet meerekenen","Don't include")}</option>`).join("");$("z-rec").value=String(st.zrec);
  $("z-acc").disabled=!z.recDays;
  const pkOk=z.pk&&z.pk.fit;
@@ -1134,12 +1187,13 @@ function solarRender(){
  set("z-from",z.recDays?tx(`Na een reeks dagen zonder laden is je accu leeg. Om hem in ${z.recDays} dagen weer vol te krijgen, rekenen we ${nf(z.recharge)} Wh per dag extra.`,`After a run of days without charging your battery is empty. To refill it in ${z.recDays} days we add ${nf(z.recharge)} Wh per day.`)
   :tx("Standaard rekenen we met je gewone dagverbruik: de gemiddelde instraling per maand houdt al rekening met bewolkte dagen. Kies hier een aantal dagen als je na een langere slechte periode ook snel weer vol wilt zijn.","By default we use your normal daily use: the monthly average irradiation already includes cloudy days. Pick a number of days here if you also want to refill quickly after a longer bad spell."));
  set("z-mname",monf[z.m]);
+ set("z-mhint",z.months.length===12?tx(`Je reist het hele jaar, dus we rekenen met de minst zonnige maand: ${monf[z.m]}.`,`You travel all year, so we use the least sunny month: ${monf[z.m]}.`):tx(`In jouw reisperiode heeft ${monf[z.m]} de minste zon. Daar rekenen we mee, dan heb je de rest van de tijd genoeg.`,`In your travel period ${monf[z.m]} has the least sun. We use that month, so you have enough the rest of the time.`));
  set("z-n",isNaN(z.wpNeed)?"–":z.wpNeed?"≥ "+nf(z.wpNeed)+" Wp":tx("Niet nodig","Not needed"));
  set("z-wpt",z.nNeed?tx(`bijvoorbeeld ${z.nNeed} × ${st.zwp} Wp`,`for example ${z.nNeed} × ${st.zwp} Wp`):tx("De dynamo dekt je verbruik","The alternator covers your use"));
  set("z-dcv",nf(z.dcdc)+" Wh");
  set("z-dcs",+st.zdc>0?`${st.zdc} A × ${nf(+st.zdh,2)} ${tx("uur","h")} × ${st.zdd}/7 ${tx("dagen","days")}`:tx("Geen DC-DC-lader","No DC-DC charger"));
  const mx=Math.max(z.need,...z.prod.map(p=>p+z.dcdc),1)*1.08;
- $("z-chart").innerHTML=z.prod.map((p,i)=>`<button type="button" class="m${p+z.dcdc>=z.need?" ok":""}${i===z.m?" sel":""}" data-m="${i}" title="${monf[i]}: ${tx("zon","solar")} ${nf(p)} Wh + ${tx("dynamo","alternator")} ${nf(z.dcdc)} Wh"><i style="height:${p/mx*100}%"></i><i class="d" style="height:${z.dcdc/mx*100}%"></i></button>`).join("")+`<div class="need" style="bottom:${z.need/mx*100}%"><span>${tx("nodig","needed")} ${nf(z.need)} Wh</span></div>`;
+ $("z-chart").innerHTML=z.prod.map((p,i)=>`<button type="button" class="m${p+z.dcdc>=z.need?" ok":""}${i===z.m?" sel":""}${z.months.includes(i)?"":" out"}" data-m="${i}" title="${monf[i]}: ${tx("zon","solar")} ${nf(p)} Wh + ${tx("dynamo","alternator")} ${nf(z.dcdc)} Wh"><i style="height:${p/mx*100}%"></i><i class="d" style="height:${z.dcdc/mx*100}%"></i></button>`).join("")+`<div class="need" style="bottom:${z.need/mx*100}%"><span>${tx("nodig","needed")} ${nf(z.need)} Wh</span></div>`;
  $("z-mlab").innerHTML=mon.map(m=>`<span>${m}</span>`).join("");
  set("z-chartlab",tx(`Opbrengst per dag met ${z.n} panelen`,`Daily yield with ${z.n} panels`));
  set("z-mppt",z.mppt?`≥ ${z.mppt} A`:z.n?tx("Meerdere MPPT's","Several MPPTs"):"–");
@@ -1157,7 +1211,7 @@ function solarRender(){
  else if(!z.wpNeed&&z.need>0)why+=tx(" Daarmee heb je in deze maand geen zonnepanelen nodig."," So you don't need solar panels in this month.");
  set("z-why",why);
  const w=[];
- if(!z.full&&z.nNeed)w.push(tx(`Er passen maar ${z.fit} panelen op je dak, je hebt er ${z.nNeed} nodig. Kies sterkere panelen, laad bij met de dynamo (DC-DC-lader) of walstroom, of kies een zonnigere ontwerpmaand.`,`Only ${z.fit} panels fit on your roof; you need ${z.nNeed}. Choose stronger panels, top up from the alternator (DC-DC charger) or shore power, or pick a sunnier design month.`));
+ if(!z.full&&z.nNeed)w.push(tx(`Er passen maar ${z.fit} panelen op je dak, je hebt er ${z.nNeed} nodig. Kies sterkere panelen, laad bij met de dynamo (DC-DC-lader) of walstroom, of reken pas vanaf een zonniger maand op de panelen.`,`Only ${z.fit} panels fit on your roof; you need ${z.nNeed}. Choose stronger panels, top up from the alternator (DC-DC charger) or shore power, or rely on the panels only from a sunnier month.`));
  if(+st.zdc>0)w.push(tx("Een DC-DC-lader laadt alleen als de motor draait. De werkelijke laadstroom hangt af van je dynamo en de laadtoestand van de accu.","A DC-DC charger only charges while the engine runs. The actual charge current depends on your alternator and the battery's state of charge."));
  if(z.n&&z.maxS<z.minS)w.push(tx(`Met deze panelen en een MPPT van ${st.zmv} V lukt geen geldige serieschakeling. Kies een MPPT met hogere ingangsspanning.`,`With these panels and a ${st.zmv} V MPPT no valid series string is possible. Choose an MPPT with a higher input voltage.`));
  if(z.S&&z.nUsed>z.n)w.push(tx(`Voor een gelijke ${z.S}S${z.P}P-indeling heb je ${z.nUsed} panelen nodig; met ${z.n} kun je een andere indeling kiezen.`,`An even ${z.S}S${z.P}P layout needs ${z.nUsed} panels; with ${z.n} choose another layout.`));
@@ -1349,8 +1403,36 @@ $("k-cell").addEventListener("change",e=>{st.kcell=e.target.value;packRender();s
 $("k-alt").addEventListener("click",e=>{const b=e.target.closest("[data-cell]");if(b){st.kcell=b.dataset.cell;packRender();save()}});
 $("k-go").addEventListener("click",()=>{const R=pack(st);st.mode="a";st.val=+st.ki||Math.round(R.sel.imax);st.len=1;location.hash="kabel";all()});
 ["dc","dh","dd","wp","pl","pw","voc","vmp","isc","rx","ry","mv","own"].forEach(k=>$("z-"+k).addEventListener("input",e=>{const v=+e.target.value;if(e.target.value===""||isNaN(v))return;st["z"+k]=v;solarRender();schemaRender();save()}));
-["loc","mon","acc","rec"].forEach(k=>$("z-"+k).addEventListener("change",e=>{st["z"+k]=k==="mon"||k==="rec"?+e.target.value:e.target.value;solarRender();schemaRender();save()}));
-$("z-chart").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){st.zmon=+b.dataset.m;solarRender();schemaRender();save()}});
+["loc","mfrom","mto","acc","rec"].forEach(id=>$("z-"+id).addEventListener("change",e=>{let v=e.target.value;const k=id.replace(/^m/,"");
+ if(k==="loc"&&v==="srchnew"){st.zloc="srch";srchOpen=true;solarRender();$("z-q").value="";$("z-res").innerHTML="";placeMsg(tx("Zoek een plaats of gebruik je locatie.","Search for a place or use your location."));$("z-q").focus();return}
+ st["z"+k]=k==="from"||k==="to"||k==="rec"?+v:v;solarRender();schemaRender();save();if(k==="loc"&&v==="srch"&&!st.zplace)$("z-q").focus()}));
+const coord=(a,o)=>`${nf(Math.abs(a),1)}° ${a>=0?"N":tx("Z","S")}, ${nf(Math.abs(o),1)}° ${o>=0?tx("O","E"):tx("W","W")}`;
+let placeBusy=false,srchOpen=false;
+const placeMsg=t=>{$("z-place").textContent=t};
+async function usePlace(name,lat,lon){
+ placeBusy=true;placeMsg(tx(`Zondata ophalen voor ${name}…`,`Fetching sun data for ${name}…`));$("z-res").innerHTML="";
+ try{const d=await nasaSun(lat,lon);st.zplace={name,lat,lon,d};st.zloc="srch";placeBusy=false;srchOpen=false;save();all()}
+ catch(e){placeBusy=false;placeMsg(tx("Het ophalen van de zondata lukte niet. Probeer het opnieuw, of kies een gebied uit de lijst.","Fetching the sun data failed. Try again, or pick a region from the list."))}
+}
+async function searchPlace(){
+ const q=$("z-q").value.trim();if(q.length<2)return;
+ placeMsg(tx("Zoeken…","Searching…"));$("z-res").innerHTML="";
+ try{const j=await getJSON(`${GEO}?name=${encodeURIComponent(q)}&count=6&language=${L()}&format=json`);
+  const r=(j&&j.results)||[];
+  if(!r.length){placeMsg(tx("Geen plaats gevonden. Probeer een andere spelling of een grotere plaats in de buurt.","No place found. Try another spelling or a larger town nearby."));return}
+  placeMsg(tx("Kies de goede plaats:","Pick the right place:"));
+  $("z-res").innerHTML=r.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.name)} <span>${esc([p.admin1,p.country].filter(Boolean).join(", "))}</span></button>`).join("");
+  $("z-res").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const p=r[+b.dataset.i];usePlace([p.name,p.country].filter(Boolean).join(", "),+p.latitude,+p.longitude)};
+ }catch(e){placeMsg(tx("Zoeken lukte niet. Controleer je internetverbinding, of kies een gebied uit de lijst.","Search failed. Check your connection, or pick a region from the list."))}
+}
+$("z-qgo").addEventListener("click",searchPlace);
+$("z-q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchPlace()}});
+$("z-geo").addEventListener("click",()=>{
+ if(!navigator.geolocation){placeMsg(tx("Je browser kan je locatie niet delen.","Your browser can't share your location."));return}
+ placeMsg(tx("Locatie bepalen…","Finding your location…"));
+ navigator.geolocation.getCurrentPosition(p=>{const lat=Math.round(p.coords.latitude*10)/10,lon=Math.round(p.coords.longitude*10)/10;usePlace(tx("Mijn locatie","My location"),lat,lon)},
+  ()=>placeMsg(tx("Je locatie kon niet worden bepaald. Zoek de plaats op naam.","Your location could not be found. Search for the place by name.")),{timeout:15000,maximumAge:600000});
+});
 $("z-go").addEventListener("click",()=>{location.hash="schema"});
 $("s-tab").addEventListener("change",e=>{const el=e.target,tr=el.closest("tr[data-k]");if(!tr||!el.dataset.f)return;const f=el.dataset.f,k=tr.dataset.k;st[f]={...(st[f]||{})};st[f][k]=f==="sd"?el.value:(el.value===""?null:+el.value);schemaRender();save()});
 $("dg-svg").addEventListener("click",()=>{const b=new Blob([drawing()],{type:"image/svg+xml"}),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="wattsplan-schema.svg";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
