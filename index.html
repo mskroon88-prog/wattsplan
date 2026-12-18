@@ -53,7 +53,6 @@ nav .lk a:hover{color:var(--ink)}
   <div class="lk">
    <a href="#accu">Tools</a>
    <a href="#uitleg"><span class="nl">Zo rekenen we</span><span class="en">How it works</span></a>
-   <a href="#pro">Pro</a>
    <a href="#faq">FAQ</a>
   </div>
   <div class="lang" role="group" aria-label="Taal / language"><button id="l-nl" aria-pressed="true">NL</button><button id="l-en" aria-pressed="false">EN</button></div>
@@ -512,7 +511,7 @@ select{width:100%;border:1px solid var(--line);border-radius:10px;background:var
 </section>
 
 <style>
-#pro{background:var(--red);color:light-dark(#fff,#0f1a14)}
+
 .wb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:860px){.wb{grid-template-columns:minmax(0,1fr)}}
 .wb p{font-size:18px;max-width:60ch}
@@ -524,23 +523,6 @@ select{width:100%;border:1px solid var(--line);border-radius:10px;background:var
 .sign button{border:0;border-radius:10px;padding:12px 18px;min-height:48px;font-weight:800;background:#111;color:#fff;cursor:pointer}
 #sg-msg{margin:10px 0 0;font-size:15px}
 </style>
-<section class="band" id="pro">
- <div class="wrap wb">
-  <div>
-   <h2><span class="nl">Voor bouwers en installateurs</span><span class="en">For builders and installers</span></h2>
-   <p><span class="nl">WattsPlan Pro maakt van je berekening een net projectdossier voor je klant: verbruik, accu-opzet, kabelschema en materiaallijst, met jouw logo erop. Opgeslagen per project, zodat je het volgende ombouwproject in minuten doorrekent.</span><span class="en">WattsPlan Pro turns your calculation into a tidy project file for your customer: daily use, battery layout, cable schedule and shopping list, with your logo on it. Saved per project, so you can work out the next build in minutes.</span></p>
-   <p style="font-size:17px;font-weight:700;margin-top:18px"><span class="nl">WattsPlan Pro is in ontwikkeling.</span><span class="en">WattsPlan Pro is in development.</span></p>
-   <p id="sg-msg" role="status"></p>
-  </div>
-  <ul>
-   <li><b><span class="nl">Projectdossier als pdf</span><span class="en">Project file as PDF</span></b><span class="nl">Met je eigen logo en contactgegevens.</span><span class="en">With your own logo and contact details.</span></li>
-   <li><b><span class="nl">Kabelschema voor het hele systeem</span><span class="en">Cable schedule for the whole system</span></b><span class="nl">Alle kabels en zekeringen in één overzicht.</span><span class="en">Every cable and fuse in one overview.</span></li>
-   <li><b><span class="nl">Projecten bewaren</span><span class="en">Save projects</span></b><span class="nl">Per klant of per voertuigtype.</span><span class="en">Per customer or per vehicle type.</span></li>
-   <li><b><span class="nl">Opleverchecklist</span><span class="en">Handover checklist</span></b><span class="nl">Om samen met de klant af te tekenen.</span><span class="en">To sign off together with the customer.</span></li>
-  </ul>
- </div>
-</section>
-
 <style>
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
@@ -634,7 +616,7 @@ footer td,footer th{padding:4px 12px 4px 0;text-align:left;white-space:nowrap}
  <div class="wrap don" hidden style="border:0;margin:0 auto 8px;padding-top:0"><p><span class="nl">WattsPlan is gratis en zonder reclame.</span><span class="en">WattsPlan is free and ad-free.</span></p><a class="btn don-a" target="_blank" rel="noopener"><span class="nl">☕ Steun WattsPlan</span><span class="en">☕ Support WattsPlan</span></a></div>
  <div class="wrap">
   <p><b>WattsPlan</b> · <span class="nl">Rekenhulp, geen installatieontwerp. Volg altijd de handleiding van de fabrikant en de geldende normen, en laat je installatie controleren door een vakkundig persoon.</span><span class="en">A calculation aid, not an installation design. Always follow the manufacturer's manual and applicable standards, and have your installation checked by a qualified person.</span></p>
-  <p class="mute" style="font-size:13px" id="ver"><span class="nl">Versie 2.0 · 17 december 2026</span><span class="en">Version 2.0 · 17 December 2026</span></p>
+  <p class="mute" style="font-size:13px" id="ver"><span class="nl">Versie 2.1 · 18 december 2026</span><span class="en">Version 2.1 · 18 December 2026</span></p>
   <p><span class="nl">Vragen, ideeën of samenwerken?</span><span class="en">Questions, ideas or partnerships?</span> <a href="mailto:info@wattsplan.nl">info@wattsplan.nl</a></p>
   <p><span class="nl">Gemaakt door</span><span class="en">Made by</span> <a href="https://yourbuild.studio" target="_blank" rel="noopener">yourbuild.studio</a> · <a href="https://www.instagram.com/yourbuild.studio/" target="_blank" rel="noopener">Instagram</a></p>
   <p><a href="/privacy.html"><span class="nl">Privacy</span><span class="en">Privacy</span></a> · © 2026 WattsPlan</p>
@@ -1446,7 +1428,6 @@ $("l-nl").addEventListener("click",()=>{st.lang="nl";all()});
 $("l-en").addEventListener("click",()=>{st.lang="en";all()});
 $("r-list").addEventListener("click",e=>{if(e.target.closest("[data-shop]"))e.preventDefault()});
 $("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText("WattsPlan · Kabelkompas\n"+$("r-list").dataset.txt);b.textContent=tx("Gekopieerd","Copied")}catch(err){b.textContent=tx("Kopiëren lukt niet","Copy failed")}});
-
 
 if(!Array.isArray(st.rows))st.rows=DEF_ROWS.map(r=>({...r}));
 $("a-volt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.v=b.dataset.v;all()}});
