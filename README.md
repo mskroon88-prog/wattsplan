@@ -12,6 +12,7 @@ Statische site, gehost op Cloudflare Pages. Geen build-stap: Cloudflare publicee
 
 ## Versies
 
+- **2.2** (19 december 2026): link naar www.yourbuild.studio.
 - **2.1** (18 december 2026): blok over WattsPlan Pro van de site gehaald.
 - **2.0** (17 december 2026): nieuwe huisstijl (groen/oranje, DM Sans, genummerde stappen), reisplan met elke plek ter wereld (NASA POWER), "Wat je minimaal nodig hebt", paneelgegevens ingeklapt, 2 kabels per pool, accu afronden, contactmail.
 - **1.3** (17 december 2026): Ko-fi-knop, duidelijkere accumaten, "Gemaakt door yourbuild.studio".
