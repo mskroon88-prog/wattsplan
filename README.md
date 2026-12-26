@@ -12,6 +12,7 @@ Statische site, gehost op Cloudflare Pages. Geen build-stap: Cloudflare publicee
 
 ## Versies
 
+- **2.4** (26 december 2026): Cloudflare Web Analytics (zonder cookies) en privacyverklaring bijgewerkt.
 - **2.3** (21 december 2026): "Wat heb je al?" met eigen accu en aantal panelen, "Hoe lang kun je vrijstaan?" per maand, duidelijkere vraag over dagen zonder lading, waarschuwing bij onlogische paneelmaten.
 - **2.2** (19 december 2026): link naar www.yourbuild.studio.
 - **2.1** (18 december 2026): blok over WattsPlan Pro van de site gehaald.
